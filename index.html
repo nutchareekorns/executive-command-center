@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Upright Executive Dashboard + Categorized Action Plan</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#697386;--line:#e7eaf1;--primary:#3157ff;--primary2:#724cff;--teal:#10a6a6;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;--nav:#111c3b;--shadow:0 18px 50px rgba(31,41,55,.10);--r:24px}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:radial-gradient(circle at top left,rgba(49,87,255,.15),transparent 36%),radial-gradient(circle at top right,rgba(16,166,166,.13),transparent 35%),var(--bg);color:var(--ink)}.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}aside{position:sticky;top:0;height:100vh;padding:24px;background:linear-gradient(180deg,#101a3a,#172047 60%,#101827);color:white;overflow:auto}.brand{display:flex;gap:12px;align-items:center;margin-bottom:26px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#4f7cff,#12cfc0);display:grid;place-items:center;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.25)}.brand h1{font-size:17px;line-height:1.25;margin:0}.brand small{color:#b9c4e6}.navbtn{width:100%;border:0;border-radius:18px;background:transparent;color:#dbe4ff;padding:14px 16px;margin:5px 0;text-align:left;cursor:pointer;font-size:15px;display:flex;gap:10px;align-items:center}.navbtn.active,.navbtn:hover{background:rgba(255,255,255,.13);color:white}.side-card{margin-top:22px;padding:18px;border-radius:20px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12)}.side-card b{display:block;margin-bottom:7px;font-size:16px}.side-card p{margin:0;color:#c7d2fe;font-size:13px;line-height:1.65}main{padding:30px;overflow:hidden}.topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}.topbar h2{font-size:30px;margin:0}.topbar p{margin:7px 0 0;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);background:white;border-radius:15px;padding:11px 15px;cursor:pointer;color:var(--ink);box-shadow:0 6px 18px rgba(31,41,55,.06);text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-family:inherit}.btn.primary{border:0;background:linear-gradient(135deg,var(--primary),var(--primary2));color:white}.btn.success{border:0;background:linear-gradient(135deg,#10b981,#10a6a6);color:white}.btn.warn{border:0;background:linear-gradient(135deg,#f59e0b,#ef4444);color:white}.btn.small{padding:8px 10px;border-radius:12px;font-size:12px}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.78);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}.kpi{cursor:pointer;transition:.18s}.kpi:hover{transform:translateY(-3px)}.label{font-size:13px;color:var(--muted)}.num{font-size:34px;font-weight:900;margin-top:8px}.hint{font-size:12px;margin-top:4px;color:var(--muted)}.content-grid{grid-template-columns:1.25fr .75fr;align-items:start}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}.section-title h3{margin:0;font-size:20px}.muted{color:var(--muted)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}input,select,textarea{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:white;color:var(--ink);font-family:inherit}input{min-width:220px}textarea{resize:vertical;min-height:90px}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{color:var(--muted);font-weight:800;background:#fafbff;position:sticky;top:0;z-index:1}tr.clickable{cursor:pointer}tr.clickable:hover{background:#f7f8ff}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;white-space:nowrap}.s-OnTrack{background:#dbeafe;color:#1e40af}.s-Critical{background:#fee2e2;color:#991b1b}.s-Planning{background:#ede9fe;color:#5b21b6}.s-Closed,.s-Done{background:#dcfce7;color:#166534}.s-WaitingApproval,.s-WaitingInfo{background:#fef3c7;color:#92400e}.s-empty{background:#f1f5f9;color:#334155}.p-high{background:#fee2e2;color:#991b1b}.p-mid{background:#fef3c7;color:#92400e}.bar{height:10px;background:#edf1f8;border-radius:999px;overflow:hidden;min-width:80px}.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--teal))}.view{display:none}.view.active{display:block}.core-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 16px}.core-tabs button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(31,41,55,.06);font-weight:900;color:var(--ink)}.core-tabs button small{display:block;color:var(--muted);font-weight:500;margin-top:5px;line-height:1.45}.core-tabs button.active{border:0;background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff}.core-tabs button.active small{color:#eaf2ff}.drawer{position:fixed;top:0;right:-980px;width:min(980px,98vw);height:100vh;background:white;box-shadow:-25px 0 80px rgba(15,23,42,.18);z-index:50;transition:.28s;padding:24px;overflow:auto}.drawer.open{right:0}.overlay{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:40;display:none}.overlay.show{display:block}.drawer-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.drawer h2{margin:0;font-size:25px}.drawer-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.drawer-tabs button{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 12px;cursor:pointer}.drawer-tabs button.active{background:#101a3a;color:white;border-color:#101a3a}.tabpane{display:none}.tabpane.active{display:block}.subcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subcard{border:1px solid var(--line);background:#fff;border-radius:20px;padding:15px;cursor:pointer;box-shadow:0 10px 28px rgba(31,41,55,.06)}.subcard:hover,.subcard.active{background:#f8fbff;border-color:rgba(49,87,255,.45)}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(820px,96vw);max-height:92vh;overflow:auto;background:white;border-radius:26px;box-shadow:0 30px 90px rgba(15,23,42,.25);padding:22px;border:1px solid var(--line)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.modal-head h3{margin:0;font-size:22px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:800}.form-grid input,.form-grid select,.form-grid textarea{width:100%;min-width:0}.full{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}.timeline{border-left:3px solid #dbeafe;margin:14px 0 0 8px;padding-left:15px}.tl{margin-bottom:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}.tl b{display:block}.notice{border-left:4px solid var(--primary);background:#eef4ff;padding:14px;border-radius:16px;color:#334155;margin:12px 0}
+.project-added-row{background:linear-gradient(90deg,rgba(16,185,129,.08),rgba(49,87,255,.04))}.required-hint{color:#ef4444;font-weight:900}
+.drag-handle{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:10px;background:#eef4ff;color:#2444c5;font-weight:900;margin-right:8px;cursor:grab;user-select:none}.drag-handle:active{cursor:grabbing}.drag-over{outline:3px dashed rgba(49,87,255,.45)!important;outline-offset:-5px;background:#f0f7ff!important}.dragging{opacity:.55;transform:scale(.99)}.drop-hint{font-size:12px;color:var(--muted);margin-top:6px}.toast{position:fixed;right:22px;bottom:22px;background:#101a3a;color:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,.28);z-index:120;font-weight:800;opacity:0;transform:translateY(10px);transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.danger-text{color:#b91c1c;font-weight:900}.mini-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.btn.ghost-danger{color:#991b1b;background:#fff5f5;border-color:#fecaca}.btn.ghost-primary{color:#1e40af;background:#eff6ff;border-color:#bfdbfe}.subcard.drop-target{position:relative}.subcard.drop-target:after{content:'ลาก Action มาวางที่นี่เพื่อย้ายเข้าหัวข้อนี้';display:block;margin-top:8px;font-size:11px;color:var(--muted)}
+
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px;background:#fbfcff}.actionlink{font-weight:900;color:#0f2a8f;cursor:pointer}.actionlink:hover{text-decoration:underline}.kanban{grid-template-columns:repeat(5,1fr);align-items:start}.col{background:#f8fafc;border:1px solid var(--line);border-radius:20px;padding:12px;min-height:260px}.task-card{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 8px 20px rgba(31,41,55,.05);cursor:pointer}.task-card b{font-size:13px}.task-card p{font-size:12px;color:var(--muted);margin:6px 0 0}.calendar-shell{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.cal-dayname{text-align:center;color:var(--muted);font-weight:900;font-size:12px;padding:6px}.cal-cell{min-height:110px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:9px;cursor:pointer;box-shadow:0 6px 18px rgba(31,41,55,.04)}.cal-cell:hover{border-color:rgba(49,87,255,.55);background:#f8fbff}.cal-cell.muted-day{opacity:.42}.cal-cell.today{outline:2px solid rgba(49,87,255,.35)}.cal-num{font-weight:900;font-size:13px;margin-bottom:7px}.cal-item{display:block;border:0;background:#eef4ff;color:#2444c5;border-radius:10px;padding:5px 7px;margin:4px 0;text-align:left;font-size:11px;font-weight:800;line-height:1.25;cursor:pointer;width:100%}.cal-item.critical{background:#fee2e2;color:#991b1b}.cal-item.done{background:#dcfce7;color:#166534}.cal-list{max-height:650px;overflow:auto}.due-link{font-weight:900;color:#0f2a8f;cursor:pointer;text-decoration:none}.due-link:hover{text-decoration:underline}.due-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px;margin-bottom:10px;cursor:pointer}.due-card:hover{background:#f8fbff}.calendar-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.calendar-legend span,.calendar-legend button{font-size:12px}.filter-pill{border:0;cursor:pointer}.filter-pill.active{outline:3px solid rgba(49,87,255,.22);box-shadow:0 8px 22px rgba(49,87,255,.12)}.decision-table td:nth-child(2){max-width:320px}.report-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.date-focus{border-left:4px solid var(--primary);background:#eef4ff;padding:12px;border-radius:14px;margin-bottom:12px}.mkt-flow-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}.flow-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.flow-tabs button{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 12px;cursor:pointer;font-weight:900}.flow-tabs button.active{background:linear-gradient(135deg,var(--primary),var(--teal));color:white;border:0}.flow-step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:13px;border:1px solid var(--line);border-radius:18px;background:white;margin-bottom:10px;cursor:pointer;box-shadow:0 7px 18px rgba(31,41,55,.05)}.flow-step:hover{background:#f8fbff;border-color:rgba(49,87,255,.42)}.step-no{width:36px;height:36px;border-radius:12px;background:#eef4ff;color:#2444c5;display:grid;place-items:center;font-weight:900}.step-title{font-weight:900;margin-bottom:4px}.doc-chip{display:inline-flex;border-radius:999px;padding:4px 8px;background:#f1f5f9;color:#334155;font-size:11px;font-weight:900;margin-right:5px}.control-point{border-left:4px solid var(--red);background:#fff7f7}.org-wrap{position:relative;height:650px;border:1px dashed var(--line);border-radius:22px;background:linear-gradient(180deg,#fbfdff,#f7fbff);overflow:hidden}.org-node{position:absolute;width:205px;min-height:82px;background:white;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 25px rgba(31,41,55,.08);cursor:grab;user-select:none}.org-node:active{cursor:grabbing}.org-node b{display:block;font-size:13px}.org-node small{display:block;color:var(--muted);line-height:1.45;margin-top:5px}.org-node .tag{margin-top:8px}.org-line{position:absolute;height:2px;background:#cbd5e1;transform-origin:left center;pointer-events:none}.legend-row{display:flex;gap:8px;flex-wrap:wrap}.mini-table{max-height:420px;overflow:auto}.flow-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.flow-mini{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px}.flow-mini b{font-size:20px}.subproject-panel{margin:12px 0 18px}.subproject-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}.subproject-head h3{margin:0;font-size:20px}.subproject-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.subproject-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:15px;box-shadow:0 10px 28px rgba(31,41,55,.06);cursor:pointer}.subproject-card:hover{background:#f8fbff;border-color:rgba(49,87,255,.45);transform:translateY(-1px)}.subproject-card h4{margin:10px 0 6px;font-size:16px}.subproject-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.subproject-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mini-topic{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:12px}.mini-topic span:first-child{font-weight:800;color:var(--ink)}.linkchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mkt-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#10245f 0%,#3157ff 48%,#10a6a6 100%);color:white;border:0;margin-bottom:16px}.mkt-hero:before{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.16)}.mkt-hero:after{content:"";position:absolute;left:45%;bottom:-160px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.09)}.mkt-hero-inner{position:relative;z-index:1;display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.mkt-eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);padding:7px 11px;border-radius:999px;font-weight:900;font-size:12px;margin-bottom:10px}.mkt-hero h3{font-size:28px;margin:0 0 8px}.mkt-hero p{margin:0;color:#e6efff;line-height:1.65;max-width:780px}.mkt-hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.mkt-hero .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:white;box-shadow:none}.mkt-hero .btn.primary{background:white;color:#0f2a8f}.mkt-summary{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.mkt-summary .flow-mini{position:relative;overflow:hidden;min-height:118px;border:1px solid rgba(49,87,255,.10);box-shadow:0 12px 32px rgba(31,41,55,.08)}.mkt-summary .flow-mini b{font-size:32px}.mkt-summary .flow-mini:after{content:"";position:absolute;right:-26px;bottom:-26px;width:92px;height:92px;border-radius:30px;background:linear-gradient(135deg,rgba(49,87,255,.13),rgba(16,166,166,.15));transform:rotate(18deg)}.mkt-flow-layout{display:grid;grid-template-columns:minmax(520px,1.08fr) minmax(460px,.92fr);gap:16px;align-items:start}.mkt-flow-panel,.org-card{min-height:680px}.flow-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}.flow-header h3{margin:0}.flow-header p{margin:5px 0 0}.flow-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.flow-tabs button{position:relative;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px 14px;box-shadow:0 8px 22px rgba(31,41,55,.05);transition:.18s}.flow-tabs button:hover{transform:translateY(-1px);border-color:rgba(49,87,255,.45)}.flow-tabs button.active{background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff;border:0;box-shadow:0 15px 34px rgba(49,87,255,.22)}.flow-tabs button small{display:block;font-weight:700;opacity:.74;margin-top:4px;line-height:1.4}.flow-toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:8px 0 14px}.flow-toolbar input{min-width:0;width:100%;background:#fbfdff}.flow-filter-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.flow-filter-row .pill{border:0;cursor:pointer}.flow-filter-row .pill.active{outline:3px solid rgba(49,87,255,.20)}.flow-timeline{position:relative;display:grid;gap:11px;max-height:650px;overflow:auto;padding:2px 6px 2px 2px}.flow-step{grid-template-columns:50px 1fr auto;gap:12px;padding:14px;border-radius:20px;margin:0;transition:.18s}.flow-step:hover{transform:translateY(-1px);box-shadow:0 13px 30px rgba(31,41,55,.09)}.flow-step.active{border-color:rgba(49,87,255,.55);box-shadow:0 14px 34px rgba(49,87,255,.13);background:linear-gradient(180deg,#fff,#f8fbff)}.flow-step-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.step-no{width:42px;height:42px;border-radius:16px}.step-action{display:flex;align-items:center}.step-action .btn{padding:8px 10px;border-radius:12px}.flow-detail-panel{margin-top:14px;border:1px solid rgba(49,87,255,.18);background:linear-gradient(180deg,#f8fbff,#fff);border-radius:22px;padding:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}.flow-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.flow-detail-box{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px}.flow-detail-box b{display:block;margin-bottom:4px}.control-point{border-left:5px solid var(--red);background:linear-gradient(90deg,#fff7f7,#fff)}.org-card .section-title{align-items:flex-start}.org-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.org-wrap{height:700px;overflow:auto;background:radial-gradient(circle at top left,rgba(49,87,255,.09),transparent 33%),linear-gradient(180deg,#fbfdff,#f7fbff);border-radius:24px;border:1px dashed #cdd8ea}.org-node{width:180px;min-height:88px;border-radius:20px;border:1px solid rgba(15,42,143,.10);box-shadow:0 16px 34px rgba(31,41,55,.10);transition:box-shadow .18s, transform .18s}.org-node:hover{transform:translateY(-2px);box-shadow:0 22px 42px rgba(31,41,55,.15)}.org-node b{font-size:14px}.org-line{height:3px;background:linear-gradient(90deg,#cbd5e1,#94a3b8);opacity:.9}.org-help{padding:12px 14px;border-radius:16px;background:#f8fafc;border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:12px}.mkt-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.compact-list{display:grid;gap:9px;max-height:430px;overflow:auto;padding-right:4px}.compact-item{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px}.compact-item b{display:block;margin-bottom:4px}.evidence-chip-row{display:flex;gap:8px;flex-wrap:wrap}.evidence-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:900;color:#334155}
+@media(max-width:1100px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.kpis,.content-grid,.kanban,.core-tabs,.subcards,.calendar-shell,.subproject-list{grid-template-columns:1fr}main{padding:18px}.topbar{align-items:flex-start;flex-direction:column}}@media print{aside,.actions,.filters,.drawer,.overlay,.modal-backdrop{display:none!important}.app{display:block}main{padding:0}.card{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:1100px){.mkt-hero-inner{flex-direction:column}.mkt-summary,.mkt-flow-layout,.mkt-bottom-grid{grid-template-columns:1fr}.flow-toolbar{grid-template-columns:1fr}.flow-filter-row{justify-content:flex-start}.org-wrap{height:640px}.flow-tabs{grid-template-columns:1fr}.flow-step{grid-template-columns:44px 1fr}.step-action{grid-column:1/-1;justify-content:flex-end}.flow-detail-grid{grid-template-columns:1fr}}
+.org-quick-card{min-height:auto}.role-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.role-quick-card{border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px;cursor:pointer;box-shadow:0 8px 22px rgba(31,41,55,.05);transition:.18s}.role-quick-card:hover,.role-quick-card.active{transform:translateY(-1px);border-color:rgba(49,87,255,.45);background:#f8fbff}.role-quick-card b{display:block;font-size:14px}.role-quick-card small{display:block;color:var(--muted);line-height:1.45;margin-top:4px}.role-mini-detail{margin-top:14px;border:1px solid rgba(49,87,255,.18);background:linear-gradient(180deg,#f8fbff,#fff);border-radius:22px;padding:15px}.role-mini-detail h4{margin:0 0 8px}.role-mini-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.org-page-hero{background:linear-gradient(135deg,#111c3b,#3157ff 60%,#10a6a6);color:white;box-shadow:0 24px 60px rgba(49,87,255,.20);display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.org-page-hero h3{font-size:28px;margin:0 0 8px}.org-page-hero p{color:#e6efff;line-height:1.6;margin:0;max-width:780px}.org-page-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.org-page-hero .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:white;box-shadow:none}.org-page-hero .btn.primary{background:white;color:#0f2a8f}.org-role-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.org-role-tabs button{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 13px;font-weight:900;cursor:pointer;box-shadow:0 7px 18px rgba(31,41,55,.05)}.org-role-tabs button.active{border:0;background:linear-gradient(135deg,var(--primary),var(--teal));color:white}.org-full-layout{display:grid;grid-template-columns:minmax(680px,1.35fr) minmax(360px,.65fr);gap:16px;align-items:start}.org-full-card,.org-detail-card{min-height:720px}.org-full-wrap{position:relative;height:720px;overflow:auto;background:radial-gradient(circle at top left,rgba(49,87,255,.10),transparent 35%),linear-gradient(180deg,#fbfdff,#f7fbff);border-radius:24px;border:1px dashed #cdd8ea;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}.org-full-wrap:before{content:"คลิกกล่องตำแหน่งเพื่อดู SOP / ลากเพื่อจัดผัง";position:absolute;top:14px;left:18px;color:var(--muted);font-size:13px;font-weight:800}.org-node.selected{outline:3px solid rgba(49,87,255,.28);border-color:rgba(49,87,255,.55);background:linear-gradient(180deg,#fff,#f8fbff)}.org-node .sop-count{margin-top:8px;display:inline-flex;border-radius:999px;background:#f1f5f9;color:#334155;padding:5px 8px;font-size:11px;font-weight:900}.org-detail-card{position:sticky;top:18px}.role-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.role-head h3{margin:0;font-size:22px}.role-section{border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px;margin:10px 0}.role-section b{display:block;margin-bottom:6px}.role-list{margin:0;padding-left:18px;color:#334155;line-height:1.65}.sop-chip-list{display:flex;gap:8px;flex-wrap:wrap}.sop-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:900;color:#0f2a8f;cursor:pointer}.sop-chip:hover{background:#eef4ff}.matrix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.matrix-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px;cursor:pointer}.matrix-card:hover{background:#f8fbff;border-color:rgba(49,87,255,.35)}@media(max-width:1100px){.org-page-hero{flex-direction:column}.role-quick-grid,.org-full-layout,.matrix-grid{grid-template-columns:1fr}.org-detail-card{position:relative;top:0}.org-full-wrap{height:680px}}
+</style></head><body>
+<div class="app"><aside><div class="brand"><div class="logo">US</div><div><h1>Executive Command Center</h1><small>Dashboard + Action Plan</small></div></div><nav><button class="navbtn active" data-view="dashboard">📊 Dashboard ผู้บริหาร</button><button class="navbtn" data-view="projects">🗂 Project Tracker</button><button class="navbtn" data-view="actionsView">✅ Action Plan</button><button class="navbtn" data-view="calendar">📅 Calendar / Due Date</button><button class="navbtn" data-view="kanban">🧩 Task Board</button><button class="navbtn" data-view="mktFlow">🧭 MKT Flow / SOP</button><button class="navbtn" data-view="orgChartView">🏢 Org Chart / SOP</button><button class="navbtn" data-view="report">📑 Executive Report</button></nav><div class="side-card"><b>ระบบที่รวมให้ใหม่</b><p>รวมงานประสานงานบริหาร การตลาด Lead STA Risk FY2027 Dashboard และ AI Workflow ไว้ใน Command Center เดียว</p></div><div class="side-card"><b>หลักป้องกันงานหลุด</b><p>จัด Priority แบบ P0-P3 ทุก Action ต้องมี Owner, Due Date, Status, Next Action และ Evidence ก่อนปิดงาน</p></div></aside><main><div class="topbar"><div><h2 id="pageTitle">Dashboard สรุปผู้บริหาร</h2><p>ระบบติดตามงานบริหารและการตลาด บริษัทอัพไรท์ ซิมมูเลชั่น: ภาพรวม → โปรเจค → Action Plan → Update → Evidence</p></div><div class="actions"><button class="btn primary" onclick="openProjectForm()">+ Project</button><button class="btn" onclick="document.getElementById('fileInput').click()">⬆ Import Excel/CSV</button><button class="btn" onclick="exportCSV()">⬇ Export Excel</button><button class="btn" onclick="window.print()">🖨 Print / Save PDF</button><button class="btn" onclick="repairDashboardData()">🔄 ซ่อมข้อมูล</button><button class="btn warn" onclick="resetDashboardData()">♻ รีเซ็ตข้อมูลค้าง</button><button class="btn primary" onclick="showView('projects')">ดู Project Tracker</button><input id="fileInput" type="file" accept=".csv,.xlsx,.xls" style="display:none" onchange="importFile(event)"></div></div>
+<section id="dashboard" class="view active"><div id="kpiCards" class="grid kpis"></div><div class="grid content-grid"><div class="card"><div class="section-title"><h3>Monitor ภาพรวมผู้บริหาร</h3><span class="muted">กรองแล้วคลิกแถวเพื่อ Drill-down</span></div><div class="filters"><input id="dashSearch" placeholder="ค้นหาโปรเจค/ความเสี่ยง/Action..." oninput="renderDashboard()"><select id="dashCore" onchange="renderDashboard()"><option value="">ทุกโปรเจคหลัก</option></select><select id="dashStatus" onchange="renderDashboard()"><option value="">ทุกสถานะ</option><option>Not Started</option><option>Planning</option><option>Waiting Info</option><option>Waiting Approval</option><option>In Progress</option><option>Critical</option><option>On Track</option><option>Follow-up</option><option>Review</option><option>Done</option><option>Closed</option><option>Cancelled</option></select></div><div id="monitorTable"></div></div><div class="card"><h3>สิ่งที่ต้องตัดสินใจเร็ว</h3><div id="escalateList"></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>เกณฑ์บริหารสถานะ</h3><div id="criteriaBox"></div></div></div></section>
+<section id="projects" class="view"><div class="card"><div class="section-title"><h3>Project Tracker แยกตามโปรเจคหลัก</h3><span class="muted">เลือกโปรเจคหลักเพื่อดูโปรเจคย่อยในตาราง แล้วคลิก Action Plan หรือ Calendar</span></div><div id="coreTabs" class="core-tabs"></div><div id="subProjectPanel" class="subproject-panel" style="display:none"></div><div class="filters"><input id="projSearch" placeholder="ค้นหา..." oninput="renderProjects()"><select id="projCore" onchange="setCore(this.value)"><option value="">ทุกโปรเจคหลัก</option></select><select id="projStatus" onchange="renderProjects()"><option value="">ทุกสถานะ</option><option>Not Started</option><option>Planning</option><option>Waiting Info</option><option>Waiting Approval</option><option>In Progress</option><option>Critical</option><option>On Track</option><option>Follow-up</option><option>Review</option><option>Done</option><option>Closed</option><option>Cancelled</option></select><select id="projOwner" onchange="renderProjects()"><option value="">ทุกผู้รับผิดชอบ</option></select></div><div style="overflow:auto"><table id="projectTable"></table></div></div></section>
+<section id="actionsView" class="view"><div class="card"><div class="section-title"><h3>Action Plan รวมทุกหมวด</h3><span class="muted">คลิกชื่อ Action เพื่อแก้ไข / กด + Update เพื่อบันทึกความคืบหน้า</span></div><div class="filters"><input id="actionSearch" placeholder="ค้นหา Action / Topic / Owner..." oninput="renderActionsView()"><select id="actionCore" onchange="renderActionsView()"><option value="">ทุกโปรเจคหลัก</option></select><select id="actionStatus" onchange="renderActionsView()"><option value="">ทุกสถานะ</option><option>Not Started</option><option>Planning</option><option>Waiting Info</option><option>Waiting Approval</option><option>In Progress</option><option>Critical</option><option>On Track</option><option>Follow-up</option><option>Review</option><option>Done</option><option>Closed</option><option>Cancelled</option></select></div><div style="overflow:auto"><table id="actionTable"></table></div></div></section>
+<section id="calendar" class="view"><div class="card"><div class="section-title"><h3>Calendar / Due Date ภาพรวมงาน</h3><span class="muted">คลิกวันที่เพื่อดู Action ที่ครบกำหนด หรือคลิก Action เพื่อเปิด Action Detail</span></div><div class="filters"><select id="calCore" onchange="renderCalendar()"><option value="">ทุกโปรเจคหลัก</option></select><select id="calStatus" onchange="renderCalendar()"><option value="">ทุกสถานะ</option><option>Not Started</option><option>Planning</option><option>Waiting Info</option><option>Waiting Approval</option><option>In Progress</option><option>Critical</option><option>On Track</option><option>Follow-up</option><option>Review</option><option>Done</option><option>Closed</option><option>Cancelled</option></select><button class="btn" onclick="goCalendarToday()">วันนี้</button><button class="btn" onclick="shiftCalendar(-1)">← เดือนก่อน</button><button class="btn" onclick="shiftCalendar(1)">เดือนถัดไป →</button></div><div class="calendar-shell"><div><div class="calendar-head"><h3 id="calendarTitle" style="margin:0"></h3><span class="muted">Due Date จาก Project และ Action Plan</span></div><div id="calendarGrid" class="calendar-grid"></div><div class="calendar-legend"><button class="pill s-Critical filter-pill" onclick="setCalendarStatusFilter('Critical')">Critical</button><button class="pill s-OnTrack filter-pill" onclick="setCalendarStatusFilter('On Track')">On Track</button><button class="pill s-Done filter-pill" onclick="setCalendarStatusFilter('Done/Closed')">Done/Closed</button><button class="pill s-empty filter-pill" onclick="setCalendarStatusFilter('')">แสดงทั้งหมด</button><span class="pill s-empty">คลิกวันที่เพื่อกรอง</span></div></div><div><div id="selectedDateBox" class="date-focus">เลือกวันที่บนปฏิทินเพื่อดูรายการที่ครบกำหนด</div><div id="calendarList" class="cal-list"></div></div></div></div></section>
+<section id="kanban" class="view"><div class="card"><div class="section-title"><h3>Task Board</h3><span class="muted">ดูสถานะงานแบบ Kanban จาก Action Plan คลิกการ์ดเพื่อเข้าสู่งาน</span></div><div class="filters"><input id="kanbanSearch" placeholder="ค้นหา Action / Project / Owner..." oninput="renderKanban()"><select id="kanbanCore" onchange="renderKanban()"><option value="">ทุกโปรเจคหลัก</option></select><select id="kanbanOwner" onchange="renderKanban()"><option value="">ทุก Owner</option></select><select id="kanbanRisk" onchange="renderKanban()"><option value="">ทุก Risk</option><option>สูง</option><option>กลาง</option><option>ต่ำ</option></select><button class="btn" onclick="setKanbanOverdue()">ดูงานเลยกำหนด</button><button class="btn" onclick="clearKanbanFilters()">ล้างตัวกรอง</button></div><div id="kanbanBoard" class="grid kanban"></div></div></section>
+
+<section id="mktFlow" class="view">
+  <div class="card mkt-hero">
+    <div class="mkt-hero-inner">
+      <div>
+        <div class="mkt-eyebrow">MKT SOP CONTROL CENTER</div>
+        <h3>Marketing Workflow & Drag Org Chart</h3>
+        <p>รวม Flow งานการตลาดจาก SOP-MKT-001 ถึง SOP-MKT-004 ให้ดูง่ายขึ้น แยกขั้นตอนสำคัญ Owner Evidence และ Control Point พร้อม Org Chart / RACI ที่ลากจัดตำแหน่งได้</p>
+      </div>
+      <div class="mkt-hero-actions">
+        <button class="btn primary" onclick="showMarketingProjects()">ดูโปรเจค MKT</button>
+        <button class="btn" onclick="scrollToMktEvidence()">ดู Evidence</button>
+        <button class="btn" onclick="resetOrgLayout()">รีเซ็ต Org Chart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mktFlowSummary" class="flow-summary mkt-summary"></div>
+
+  <div class="mkt-flow-layout">
+    <div class="card mkt-flow-panel">
+      <div class="flow-header">
+        <div>
+          <h3>Flow การทำงาน MKT</h3>
+          <p class="muted">เลือก SOP แล้วค้นหา/กรองขั้นตอน คลิกแต่ละขั้นตอนเพื่อดูรายละเอียดด้านล่าง</p>
+        </div>
+      </div>
+      <div id="flowTabs" class="flow-tabs"></div>
+      <div class="flow-toolbar">
+        <input id="flowSearch" placeholder="ค้นหาขั้นตอน / Owner / Evidence..." oninput="renderMktFlow()">
+        <div class="flow-filter-row">
+          <button id="flowFilterAll" class="pill s-empty" onclick="setFlowFilter('')">ทั้งหมด</button>
+          <button id="flowFilterControl" class="pill s-Critical" onclick="setFlowFilter('Control')">Control</button>
+          <button id="flowFilterEvidence" class="pill s-Done" onclick="setFlowFilter('Evidence')">Evidence</button>
+          <button id="flowFilterExecute" class="pill s-OnTrack" onclick="setFlowFilter('Execute')">Execute</button>
+        </div>
+      </div>
+      <div id="flowSteps" class="flow-timeline"></div>
+      <div id="flowDetailPanel" class="flow-detail-panel"></div>
+    </div>
+
+    <div class="card org-card org-quick-card">
+      <div class="section-title">
+        <div>
+          <h3>Org Chart / RACI & SOP</h3>
+          <p class="muted" style="margin:5px 0 0">เลือกตำแหน่งเพื่อดู SOP, หน้าที่, Evidence และ Action ที่เกี่ยวข้อง</p>
+        </div>
+        <button class="btn primary" onclick="openOrgChartView()">เปิด Org Chart เต็มหน้า</button>
+      </div>
+      <div class="org-help">แนะนำ: ใช้หน้านี้ดูภาพรวมเร็ว ส่วนการลากตำแหน่งและดู SOP รายตำแหน่งแบบละเอียดให้กด “เปิด Org Chart เต็มหน้า”</div>
+      <div id="mktRoleQuickAccess" class="role-quick-grid"></div>
+      <div id="mktRoleQuickDetail" class="role-mini-detail"></div>
+    </div>
+  </div>
+
+  <div class="mkt-bottom-grid">
+    <div class="card" id="mktControlCard">
+      <div class="section-title"><h3>Control Points ที่ต้องไม่หลุด</h3><span class="muted">จุดอนุมัติ/ควบคุมสำคัญ</span></div>
+      <div id="mktControlPoints"></div>
+    </div>
+    <div class="card" id="mktEvidenceCard">
+      <div class="section-title"><h3>Evidence ก่อนปิดงาน</h3><span class="muted">หลักฐานที่ต้องแนบในระบบ</span></div>
+      <div id="mktEvidenceList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="orgChartView" class="view">
+  <div class="card org-page-hero">
+    <div>
+      <div class="mkt-eyebrow">ORG CHART / RACI / SOP</div>
+      <h3>Marketing Organization & SOP by Position</h3>
+      <p>คลิกตำแหน่งเพื่อดู SOP ที่เกี่ยวข้อง หน้าที่รับผิดชอบ หลักฐานที่ต้องมี และลิงก์ไปยัง Flow / Action Plan ต่อได้ทันที</p>
+    </div>
+    <div class="org-page-actions">
+      <button class="btn primary" onclick="resetOrgFullLayout()">รีเซ็ตผัง</button>
+      <button class="btn" onclick="showView('mktFlow')">กลับไป MKT Flow</button>
+      <button class="btn" onclick="showMarketingProjects()">ดูโปรเจค MKT</button>
+    </div>
+  </div>
+  <div class="org-role-tabs" id="orgRoleTabs"></div>
+  <div class="org-full-layout">
+    <div class="card org-full-card">
+      <div class="section-title">
+        <div>
+          <h3>Org Chart แบบคลิกและลากได้</h3>
+          <p class="muted" style="margin:5px 0 0">ลากกล่องเพื่อจัดตำแหน่งใหม่ / คลิกกล่องเพื่อดู SOP ของตำแหน่ง</p>
+        </div>
+        <div class="org-tools">
+          <span class="pill s-Critical">Approve</span>
+          <span class="pill s-OnTrack">Execute</span>
+          <span class="pill s-Planning">Support</span>
+        </div>
+      </div>
+      <div id="orgFullChart" class="org-full-wrap"></div>
+    </div>
+    <div class="card org-detail-card">
+      <div id="orgRoleDetail"></div>
+    </div>
+  </div>
+  <div class="mkt-bottom-grid">
+    <div class="card"><div class="section-title"><h3>SOP Matrix ตามตำแหน่ง</h3><span class="muted">ดูว่าแต่ละตำแหน่งเกี่ยวกับ SOP ไหน</span></div><div id="orgSopMatrix"></div></div>
+    <div class="card"><div class="section-title"><h3>Quick SOP Flow</h3><span class="muted">กดเพื่อกรอง Flow ตามตำแหน่ง</span></div><div id="orgRelatedFlow"></div></div>
+  </div>
+</section>
+<section id="report" class="view"><div id="reportKpis" class="grid report-kpis">
+  <div class="card kpi"><div class="label">Critical Issues</div><div class="num">-</div><div class="hint">งานเสี่ยงสูงที่ต้องตัดสินใจ</div></div>
+  <div class="card kpi"><div class="label">Waiting Decision</div><div class="num">-</div><div class="hint">งานรอข้อมูล/อนุมัติ</div></div>
+  <div class="card kpi"><div class="label">Overdue Actions</div><div class="num">-</div><div class="hint">งานเลยกำหนด</div></div>
+  <div class="card kpi"><div class="label">Due in 7 Days</div><div class="num">-</div><div class="hint">งานที่ต้องตามในสัปดาห์นี้</div></div>
+</div><div class="grid content-grid"><div class="card"><h3>Executive Summary เพื่อการตัดสินใจ</h3><div id="execSummary"><div class="notice"><b>ภาพรวมสำหรับผู้บริหาร</b><br>ระบบนี้สรุปงานทั้งหมดเป็น 3 หมวดหลัก: Executive Coordination, Strategic Tracking / Internal Control / ISO / RISK และ Marketing Coordination เพื่อดูว่างานใดเสี่ยง งานใดต้องตัดสินใจ และใครต้องทำอะไรต่อ</div><table><thead><tr><th>ประเด็นบริหาร</th><th>สิ่งที่ต้องดู</th><th>การตัดสินใจ</th></tr></thead><tbody><tr><td><b>Risk / Critical</b></td><td>งานเสี่ยง กระทบลูกค้า รายได้ งบ หรือชื่อเสียง</td><td>เปิด War Room / Escalate Owner</td></tr><tr><td><b>Decision Required</b></td><td>งานรอผู้บริหาร รอข้อมูล หรือรออนุมัติ</td><td>เลือกทางดำเนินการและกำหนด Deadline</td></tr><tr><td><b>Marketing Performance</b></td><td>Lead, Demo, Opportunity, Event ROI, STA Follow-up</td><td>ทำต่อ / ปรับ / หยุดกิจกรรม</td></tr></tbody></table></div></div><div class="card"><h3>Recommendation สำหรับผู้บริหาร</h3><div id="decisions"><div class="notice"><b>P0: เคลียร์งาน Critical และ Overdue ก่อน</b><br><span class="muted">นัดติดตามภายใน 24 ชั่วโมง และกำหนด Owner ที่ชัดเจน</span></div><div class="notice"><b>P1: ทุก Action ต้องมี Owner + Due Date + Evidence</b><br><span class="muted">ลดความเสี่ยงงานหลุดและตรวจสอบย้อนหลังได้</span></div><div class="notice"><b>P1: Marketing ต้องวัดจาก Lead / Demo / Opportunity</b><br><span class="muted">ใช้เป็นเกณฑ์อนุมัติงบและเลือกกิจกรรมปีถัดไป</span></div></div></div></div><div class="grid content-grid" style="margin-top:16px"><div class="card"><h3>Decision Required / Risk War Room</h3><div id="decisionTable"><div class="empty">กำลังรอโหลดรายการ Critical / Waiting / Overdue จาก Action Plan</div></div></div><div class="card"><h3>Due / Overdue Focus</h3><div id="dueFocus"><div class="empty">กำลังรอโหลดงานที่เลยกำหนดและครบกำหนดใน 7 วัน</div></div></div></div></section>
+</main></div>
+<div id="overlay" class="overlay" onclick="closeDrawer()"></div><div id="drawer" class="drawer"><div class="drawer-head"><div><div id="dId" class="muted"></div><h2 id="dName"></h2><p id="dSummary" class="muted"></p></div><button class="btn" onclick="closeDrawer()">✕ ปิด</button></div><div id="dMeta"></div><div class="drawer-tabs"><button class="dt active" data-tab="big" onclick="showTab('big')">ภาพใหญ่</button><button class="dt" data-tab="actions" onclick="showTab('actions')">Action Plan</button><button class="dt" data-tab="timeline" onclick="showTab('timeline')">Follow-up Timeline</button><button class="dt" data-tab="close" onclick="showTab('close')">Evidence / ปิดงาน</button></div><div id="tab-big" class="tabpane active"></div><div id="tab-actions" class="tabpane"></div><div id="tab-timeline" class="tabpane"></div><div id="tab-close" class="tabpane"></div></div>
+<div id="projectModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div><h3 id="projectModalTitle">+ Project / โปรเจคย่อยใหม่</h3><p id="projectModalDesc" class="muted">เพิ่มโปรเจคใหม่เข้า Project Tracker และสร้าง Action แรกให้พร้อมใช้งาน</p></div><button class="btn" onclick="closeProjectForm()">✕ ปิด</button></div><div class="notice"><b>วิธีใช้:</b> เลือกโปรเจคหลัก 1 ใน 3 หมวด แล้วกรอกชื่อโปรเจค ระบบจะโชว์โปรเจคใหม่นี้ในตารางของหมวดนั้น และกด Action Plan / Calendar ต่อได้ทันที</div><div class="form-grid"><label>โปรเจคหลัก<select id="newCore" onchange="document.getElementById('newId').value=nextProjectId(this.value)"></select></label><label>รหัสโปรเจค<input id="newId" placeholder="เว้นว่างได้ ระบบสร้างให้ เช่น EXE-CUS-001"></label><label>ชื่อโปรเจค <span style="color:#ef4444">*</span><input id="newName" placeholder="เช่น Executive Special Task / Event ใหม่"></label><label>Owner<input id="newOwner" placeholder="เช่น มิว / น้อง / Sales"></label><label>Status<select id="newStatus" onchange="syncNewProjectProgressHint()"><option>Not Started</option><option selected>Planning</option><option>Waiting Info</option><option>Waiting Approval</option><option>In Progress</option><option>Critical</option><option>On Track</option><option>Follow-up</option><option>Review</option><option>Done</option><option>Closed</option><option>Cancelled</option></select><span id="newProgressHint" class="muted" style="font-size:12px;margin-top:4px">Progress เริ่มต้น 10%</span></label><label>Priority<select id="newPriority"><option>P0</option><option>P1</option><option selected>P2</option><option>P3</option><option>สูง</option><option>กลาง</option><option>ต่ำ</option></select></label><label>Due Date<input id="newDue" type="date"></label><label>หมวดงาน<input id="newCategory" placeholder="เช่น โปรเจคใหม่ / งานผู้บริหาร / Event"></label><label class="full">รายละเอียดภาพใหญ่<textarea id="newSummary" placeholder="อธิบายเป้าหมาย ผลลัพธ์ที่ต้องการ หรือขอบเขตงาน"></textarea></label><label class="full">Action แรกของโปรเจค<textarea id="newFirstAction" placeholder="เช่น กำหนดแผนงาน Owner Due Date และรายการติดตามของโปรเจคนี้"></textarea></label><label>Owner ของ Action แรก<input id="newFirstActionOwner" placeholder="ถ้าเว้นว่าง จะใช้ Owner โปรเจค"></label><label>Due Date ของ Action แรก<input id="newFirstActionDue" type="date"></label></div><div class="modal-actions"><button class="btn" onclick="closeProjectForm()">ยกเลิก</button><button id="projectModalSaveBtn" class="btn success" onclick="saveNewProject()">บันทึกและเปิด Project Tracker</button></div></div></div>
+<div id="actionModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div><h3 id="actionModalTitle">Action Detail</h3><p class="muted">แก้ไขข้อมูล Action หรือเพิ่ม Update ความคืบหน้า</p></div><button class="btn" onclick="closeActionModal()">✕ ปิด</button></div><div class="form-grid"><label>โปรเจค<input id="aProject" disabled></label><label>Topic / หมวดงาน<input id="aTopic"></label><label class="full">Action<textarea id="aAction"></textarea></label><label>Owner<input id="aOwner"></label><label>Due Date<input id="aDue" type="date"></label><label>Status<select id="aStatus" onchange="applyStatusProgressToForm()"><option>Not Started</option><option>Planning</option><option>Waiting Info</option><option>Waiting Approval</option><option>In Progress</option><option>Critical</option><option>On Track</option><option>Follow-up</option><option>Review</option><option>Done</option><option>Closed</option><option>Cancelled</option></select></label><label>Progress (%)<input id="aProgress" type="number" min="0" max="100"><span id="aProgressHint" class="muted" style="font-size:12px;margin-top:4px">Progress จะคำนวณอัตโนมัติตาม Status</span></label><label>Risk Level<select id="aRiskLevel"><option>สูง</option><option>กลาง</option><option>ต่ำ</option></select></label><label class="full">รายละเอียด / Background<textarea id="aDetail"></textarea></label><label class="full">ความเสี่ยง / Issue<textarea id="aRisk"></textarea></label><label class="full">Last Update<textarea id="aLastUpdate"></textarea></label><label class="full">Next Action<textarea id="aNextAction"></textarea></label><label class="full">Evidence / Link<input id="aEvidence"></label><label class="full">เพิ่ม Update ใหม่<textarea id="aUpdateNote" placeholder="บันทึกความคืบหน้าครั้งนี้ เช่น ติดตามแล้ว ได้คำตอบอะไร ต้องทำอะไรต่อ"></textarea></label></div><div class="modal-actions" style="justify-content:space-between"><button class="btn warn" onclick="deleteAction()">ลบ Action</button><div><button class="btn" onclick="closeActionModal()">ยกเลิก</button><button class="btn success" onclick="saveAction()">บันทึก Action / Update</button></div></div></div></div>
+<script>
+window.addEventListener('error',function(e){console.error('Executive Command Center error:', e.message, e.filename, e.lineno);});
+window.addEventListener('unhandledrejection',function(e){console.error('Executive Command Center promise error:', e.reason);});
+const statusProgressMap={
+  "Not Started":0,
+  "Planning":10,
+  "Waiting Info":25,
+  "Waiting Approval":40,
+  "In Progress":50,
+  "Critical":35,
+  "On Track":65,
+  "Follow-up":75,
+  "Review":85,
+  "Done":95,
+  "Closed":100,
+  "Cancelled":0
+};
+function getStatusProgress(status){return statusProgressMap[String(status||'').trim()] ?? 0}
+const seedProjects = [{"id": "EXE-000", "core": "Executive Coordination", "category": "โปรเจคหลัก", "name": "Executive Coordination", "summary": "ดูแลประสานงาน นัดหมาย ติดตามงาน และจัดเตรียมข้อมูลสนับสนุนฝ่ายบริหาร เพื่อให้ผู้บริหารได้รับข้อมูลครบถ้วน ตรงเวลา และงานไม่ตกหล่น", "owner": "มิว", "status": "Critical", "priority": "สูง", "due": "ต่อเนื่อง", "progress": 55, "actions": [{"topic": "Calendar Management", "action": "ทำตารางผู้บริหารกลาง ยืนยันเวลา สถานที่ ผู้เข้าร่วม และบันทึก Outlook/ERP", "detail": "ดูแลตารางนัดหมายผู้บริหาร ประชุมภายใน/ภายนอก ลูกค้า คู่ค้า และหน่วยงาน", "risk": "นัดซ้อน/ข้อมูลไม่ครบ", "owner": "มิว / น้อง", "due": "", "status": "On Track", "progress": 60, "lastUpdate": "อัปเดตตารางประจำสัปดาห์", "nextAction": "ตรวจซ้ำทุกเช้า", "evidence": ""}, {"topic": "Meeting Coordination", "action": "ทุกประชุมต้องมี Agenda / Minutes / Action / Owner / Due Date", "detail": "เตรียมวาระประชุม เอกสารประกอบ รายชื่อผู้เข้าร่วม และสรุปรายงานประชุม", "risk": "ประชุมแล้วไม่มี Action ชัดเจน", "owner": "มิว", "due": "", "status": "On Track", "progress": 55, "lastUpdate": "ใช้รูปแบบ Minutes + Action แล้ว", "nextAction": "สรุปทุกครั้งหลังประชุม", "evidence": ""}, {"topic": "Executive Follow-up", "action": "บันทึกใน Action Tracker และ Follow-up ทุกสัปดาห์", "detail": "ติดตามงานที่ผู้บริหารสั่งการจากประชุมหรือช่องทางต่าง ๆ", "risk": "งานหลุด/ไม่ทันเวลา", "owner": "มิว", "due": "", "status": "Critical", "progress": 35, "lastUpdate": "ต้องรวบรวมรายการค้างทั้งหมด", "nextAction": "ทำ Weekly Follow-up List", "evidence": ""}, {"topic": "Document Support", "action": "ทำ Checklist เอกสารก่อนส่ง และจัดเก็บไฟล์ตามชื่อมาตรฐาน", "detail": "เตรียมเอกสาร ข้อมูล สไลด์ รายงาน หรือข้อมูลประกอบการตัดสินใจ", "risk": "ข้อมูลไม่ครบก่อนผู้บริหารตัดสินใจ", "owner": "มิว / น้อง", "due": "", "status": "Planning", "progress": 30, "lastUpdate": "ต้องทำ Template กลาง", "nextAction": "ทำโฟลเดอร์และ naming standard", "evidence": ""}, {"topic": "Executive Budget & Expense", "action": "ติดตามเอกสารเบิก Sponsor/MR/ค่าใช้จ่ายผู้บริหารให้ครบก่อนส่งบัญชี", "detail": "งานเบิกค่าใช้จ่ายและเอกสารประกอบของผู้บริหาร", "risk": "เอกสารไม่ครบ/ส่งบัญชีล่าช้า", "owner": "น้อง / มิวตรวจ", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "รอจัดรูปแบบ Tracker", "nextAction": "แยก Waiting Approval / Waiting Receipt", "evidence": ""}]}, {"id": "STR-000", "core": "Strategic Tracking / Internal Control / ISO", "category": "โปรเจคหลัก", "name": "Strategic Tracking / Internal Control / ISO", "summary": "ติดตามประเด็นกลยุทธ์ ระบบควบคุมภายใน เอกสารมาตรฐาน KPI Audit CAR และ Management Review ให้มีสถานะชัดเจนและมีหลักฐานรองรับ", "owner": "มิว / QMR / Owner แต่ละฝ่าย", "status": "Critical", "priority": "สูง", "due": "รายเดือน", "progress": 45, "actions": [{"topic": "Strategic Tracking", "action": "เปิด Strategic Action Tracker ระบุ Owner / Due Date / Evidence", "detail": "ติดตามแผนกลยุทธ์ งานสำคัญ โครงการพิเศษ และงานที่เกี่ยวข้องกับเป้าหมายบริษัท", "risk": "แผนสำคัญไม่เดินหน้า", "owner": "มิว", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "กำหนดหมวดติดตามแล้ว", "nextAction": "รวบรวม Strategic Action จากผู้บริหาร", "evidence": ""}, {"topic": "Internal Control", "action": "จัด Internal Control Tracker พร้อม Risk, Control, Evidence", "detail": "ติดตามระบบควบคุมภายใน จุดเสี่ยง เอกสารควบคุม และมาตรการป้องกัน", "risk": "ไม่มีหลักฐานควบคุม/ตรวจสอบย้อนหลังยาก", "owner": "มิว / ฝ่ายที่เกี่ยวข้อง", "due": "", "status": "On Track", "progress": 50, "lastUpdate": "กำหนดโครงสร้าง Risk/Control/Evidence", "nextAction": "ใส่ Control Owner รายฝ่าย", "evidence": ""}, {"topic": "ISO Document Control", "action": "บันทึก DAR/DC และติดตามการอนุมัติเอกสารควบคุม", "detail": "ประสานงานเอกสาร ISO, DAR, DC, FM, WI และ Procedure", "risk": "เอกสารล้าสมัยหรือไม่ผ่าน Audit", "owner": "มิว / QMR", "due": "", "status": "On Track", "progress": 50, "lastUpdate": "เตรียมรายการเอกสารควบคุม", "nextAction": "ตรวจเลขเอกสารและ version", "evidence": ""}, {"topic": "KPI Tracking", "action": "ทำ KPI Submission Tracker และแจ้งเตือนฝ่ายที่ยังไม่ส่ง", "detail": "รวบรวม KPI จากแต่ละฝ่าย ตรวจความครบถ้วน และสรุปส่งผู้บริหาร", "risk": "ข้อมูล KPI ส่งช้า/ไม่ครบ", "owner": "มิว / น้อง", "due": "", "status": "Critical", "progress": 30, "lastUpdate": "ควรทำตัวเตือนรายเดือน", "nextAction": "กำหนด deadline ส่ง KPI ทุกฝ่าย", "evidence": ""}, {"topic": "Audit & CAR Follow-up", "action": "ทำ Audit & CAR Tracker พร้อมสถานะ Open/Closed และหลักฐาน", "detail": "ติดตามผล Audit, CAR, Root Cause, Corrective Action และหลักฐานปิดประเด็น", "risk": "CAR ปิดไม่ทัน/หลักฐานไม่ครบ", "owner": "มิว / QMR / Owner", "due": "", "status": "Planning", "progress": 20, "lastUpdate": "ต้องเชื่อมกับ QMR", "nextAction": "รวบรวม CAR Log ล่าสุด", "evidence": ""}]}, {"id": "MKT-MGT-000", "core": "Marketing Coordination for Management", "category": "โปรเจคหลัก", "name": "Marketing Coordination for Management", "summary": "ประสานงานการตลาดที่เกี่ยวข้องกับผู้บริหาร เช่น Event, Sponsor/MR, Budget, Lead, Gimmick, KPI และรายงานผล เพื่อให้กิจกรรมการตลาดสอดคล้องกับเป้าหมายผู้บริหาร", "owner": "มิว / น้อง / MKT / Sales", "status": "Critical", "priority": "สูง", "due": "รายเดือน", "progress": 60, "actions": [{"topic": "Event / Booth Coordination", "action": "เปิด Marketing Project Tracker ระบุ Objective, Date, Owner, Budget, Lead Target", "detail": "ประสานงาน Event, Booth, งานประชุมวิชาการ และงานแข่งขัน", "risk": "กิจกรรมไม่พร้อม/ประสานหลายฝ่าย", "owner": "มิว / น้อง", "due": "", "status": "On Track", "progress": 60, "lastUpdate": "กำหนดโครงสร้าง Event Tracker แล้ว", "nextAction": "ใส่ Event ล่วงหน้า 1-3 เดือน", "evidence": ""}, {"topic": "Sponsor / MR / Budget", "action": "ใช้ Sponsor & Budget Tracker ติดตามอนุมัติ ใช้จริง และใบเสร็จ", "detail": "ประสานเอกสาร Sponsor, MR, งบประมาณ, ใบเสนอราคา และ 3 คู่เทียบ", "risk": "งบอนุมัติล่าช้า/เอกสารไม่ครบ", "owner": "มิว / น้อง / บัญชี", "due": "", "status": "Critical", "progress": 35, "lastUpdate": "ต้องแยก Waiting Approval", "nextAction": "ทำ Checklist เอกสารก่อนส่งอนุมัติ", "evidence": ""}, {"topic": "Lead Coordination", "action": "ใช้ Lead Tracker ระบุ Source, Quality, Sales Owner, Follow-up Status", "detail": "ติดตาม Lead จาก Event, Line OA, Website, Facebook และส่งต่อ Sales", "risk": "Lead ไม่ถูกติดตามต่อ", "owner": "มิว / Sales", "due": "", "status": "On Track", "progress": 55, "lastUpdate": "โครงสร้าง Lead Funnel พร้อมแล้ว", "nextAction": "กำหนด Owner ฝ่ายขายทุก Lead", "evidence": ""}, {"topic": "Gimmick / Premium", "action": "ใช้ Gimmick Stock Card แยกรับเข้า เบิกออก ใช้จริง คืน และคงเหลือ", "detail": "ดูแลของแจก เบิก-จ่าย Stock คงเหลือ และรายงานการใช้", "risk": "ของไม่พอ/เบิกไม่ตรงกิจกรรม", "owner": "น้อง / มิวตรวจ", "due": "", "status": "Planning", "progress": 40, "lastUpdate": "ควรเชื่อม Stock Card", "nextAction": "นับ stock ตั้งต้น", "evidence": ""}, {"topic": "Marketing KPI & Report", "action": "ทำ Post-event Report และ Monthly Marketing Management Report", "detail": "สรุปรายงานการตลาด รายเดือน รายโครงการ และข้อเสนอผู้บริหาร", "risk": "กิจกรรมทำแล้วไม่เห็นผลลัพธ์", "owner": "มิว", "due": "", "status": "On Track", "progress": 50, "lastUpdate": "กำหนดตัวชี้วัด Lead/Budget/Event", "nextAction": "จัดรายงานผู้บริหารรายเดือน", "evidence": ""}]}, {"id": "EXE-001", "core": "Executive Coordination", "category": "งบประมาณ/ส่งมอบ", "name": "ส่งของให้ทันงบปี 69", "summary": "ภาพใหญ่ของงานส่งมอบและจัดซื้อให้ทันงบปี 69 ครอบคลุม Bidding, MR/PO, Cargo, ERP Error และโปรเจคเสี่ยง", "owner": "PS+PUR / PUR / SALE / IT", "status": "Critical", "priority": "สูง", "due": "2026-06-14", "progress": 54, "actions": [{"topic": "Bidding แล้ว", "action": "Sale ตรวจเช็ค MR ซ้ำ / PS Recheck item / จัดซื้อต้องการข้อมูลครบถ้วน และประชุมสรุปร่วมกัน", "detail": "งานที่ Bidding แล้ว 328 ล้าน", "risk": "MR แล้วยังไม่เปิด PO / PO แล้วสินค้ายังไม่เข้า", "owner": "PS+PUR", "due": "2026-05-25", "status": "On Track", "progress": 50, "lastUpdate": "รอสรุปข้อมูลจาก Sale และ PS", "nextAction": "ประชุมสรุปรายการค้าง", "evidence": ""}, {"topic": "สินค้าต่างประเทศล่าช้า Cargo", "action": "มศว. deadline 14/6 ต้อง Daily Update ลูกค้าผ่าน Sale จนถึงปลายทาง", "detail": "สินค้าต่างประเทศล่าช้า Cargo", "risk": "โดนค่าปรับ/ยกเลิกสัญญา/Blacklist", "owner": "PUR / Sale", "due": "2026-06-14", "status": "Critical", "progress": 35, "lastUpdate": "ต้อง update ลูกค้ารายวัน", "nextAction": "ขอ ETA จาก Cargo และแจ้ง Sale", "evidence": ""}, {"topic": "ระบบ ERP ข้อมูล Error", "action": "ตรวจข้อมูล ERP Error และส่ง IT แก้ไข พร้อมระบุรายการที่กระทบการสั่งซื้อ", "detail": "ERP มีข้อมูลผิดพลาด กระทบการเปิด MR/PO", "risk": "ข้อมูลผิดทำให้ส่งของล่าช้า", "owner": "IT / PUR", "due": "2026-05-22", "status": "Critical", "progress": 20, "lastUpdate": "พบข้อมูล Error", "nextAction": "IT ตรวจ root cause", "evidence": ""}, {"topic": "Project นครสวรรค์", "action": "ติดตามฝ่ายขายส่งอีเมลคอนเฟิร์มจัดซื้อเรื่องสินค้าด่วน", "detail": "490 ชิ้น = 39 รายการ", "risk": "MR แล้วยังไม่เปิด PO", "owner": "PUR / Sale", "due": "2026-05-20", "status": "Critical", "progress": 40, "lastUpdate": "รออีเมลยืนยันจากฝ่ายขาย", "nextAction": "Follow-up Sale และ PUR", "evidence": ""}, {"topic": "มรภ.เชียงราย", "action": "แก้ไขเอกสาร ส่งเอกสารให้พัสดุ และเตรียมข้อมูลให้คุณไสวติดต่ออธิการบดี", "detail": "หุ่นผู้ป่วยเด็กขั้นสูง", "risk": "ค่าปรับ", "owner": "Sale / มิว", "due": "2026-05-21", "status": "Critical", "progress": 45, "lastUpdate": "ต้องรวบรวมเอกสารทั้งหมด + Timeline + ผู้ติดต่อ", "nextAction": "ส่งข้อมูลให้คุณไสว", "evidence": ""}]}, {"id": "RISK-000", "core": "Risk / Critical Issue", "category": "โปรเจคหลัก", "name": "Risk & Decision Command Center", "summary": "ศูนย์รวมงานเสี่ยง งาน Critical งาน Overdue และประเด็นที่ต้องให้ผู้บริหารตัดสินใจ เพื่อป้องกันความเสียหายด้านรายได้ ลูกค้า งบประมาณ และภาพลักษณ์บริษัท", "owner": "มิว / ผู้บริหาร / Owner แต่ละฝ่าย", "status": "Critical", "priority": "P0", "due": "ต่อเนื่อง", "progress": 35, "actions": [{"topic": "Decision Log", "action": "เปิด Decision Log แยกเรื่องที่ต้องให้ผู้บริหารตัดสินใจ พร้อมข้อมูลประกอบ Owner และ Due Date", "detail": "ใช้คุมประเด็นที่ต้องการคำตัดสินใจเร็ว เช่น งบ สัญญา ลูกค้า Project เสี่ยง", "risk": "ถ้าไม่มี Decision Log งานจะค้างและตัดสินใจล่าช้า", "owner": "มิว", "due": "", "status": "Critical", "progress": 30, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "รวบรวมรายการที่รอคุณไสวตัดสินใจและจัดลำดับ P0/P1", "evidence": "", "riskLevel": "สูง"}, {"topic": "Critical Issue", "action": "ทำ Risk War Room รายสัปดาห์สำหรับงาน Critical / Overdue / กระทบลูกค้า", "detail": "ดึงข้อมูลจาก Project Tracker, Marketing, STA, PO, Cargo, Event และ Lead", "risk": "งานเสี่ยงถูกพบเมื่อเกิดความเสียหายแล้ว", "owner": "มิว / Owner แต่ละฝ่าย", "due": "", "status": "Critical", "progress": 35, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ตั้งประชุม Follow-up สั้น ๆ รายสัปดาห์", "evidence": "", "riskLevel": "สูง"}, {"topic": "Overdue Control", "action": "แสดงงานเลยกำหนดและงานไม่มี Owner / ไม่มี Due Date ใน Dashboard", "detail": "ใช้เป็นตัวกันงานหลุดและทำให้ติดตามง่าย", "risk": "งานที่ไม่มี Owner หรือ Due Date จะไม่ถูกปิด", "owner": "มิว", "due": "", "status": "On Track", "progress": 40, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ตรวจข้อมูลทุกวันศุกร์", "evidence": "", "riskLevel": "สูง"}, {"topic": "Escalation Rule", "action": "กำหนดกติกา Escalate: กระทบผู้บริหาร ลูกค้า รายได้ หรือค่าปรับ = P0", "detail": "ใช้เป็นมาตรฐานจัด Priority งานใหม่", "risk": "ทีมจัดลำดับไม่ตรงกัน", "owner": "มิว", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ประกาศเกณฑ์ P0-P3 ในทีม", "evidence": "", "riskLevel": "สูง"}]}, {"id": "LEAD-000", "core": "Lead / Customer / Opportunity", "category": "โปรเจคหลัก", "name": "Marketing Lead Management System", "summary": "ระบบเก็บ Lead ทุกช่องทางจาก Event, ผู้เข้าแข่งขัน, Online, STA และลูกค้าเดิม แล้วติดตามต่อถึง Demo, Quotation, Project Opportunity และยอดขาย", "owner": "มิว / Sales / Marketing", "status": "Critical", "priority": "P1", "due": "รายสัปดาห์", "progress": 40, "actions": [{"topic": "Lead Database", "action": "สร้าง Lead Database กลาง เก็บ Lead ทุกผู้เข้าร่วมงาน ผู้เข้าแข่งขัน ลูกค้าเก่า ลูกค้าใหม่ และ Online Inquiry", "detail": "ต้องเก็บ Source, ความสนใจ, ผู้ติดต่อ, Owner, Follow-up Status และ Next Follow-up Date", "risk": "Lead หาย ไม่รู้ว่าใครต้องตามต่อ", "owner": "มิว / Sales", "due": "", "status": "Critical", "progress": 30, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ทำ Template Lead Master และเริ่มกรอกย้อนหลัง", "evidence": "", "riskLevel": "สูง"}, {"topic": "Lead Scoring", "action": "กำหนดคะแนน Lead 1-5 ดาว โดย 5 ดาว = มี Demo / เข้า Project / มีโอกาสเสนอราคา", "detail": "ใช้แยก Hot Lead, Warm Lead, Cold Lead เพื่อเรียงลำดับการติดตาม", "risk": "ตาม Lead ไม่ถูกลำดับ เสียโอกาสขาย", "owner": "มิว / Sales", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "กำหนดเกณฑ์คะแนน Lead", "evidence": "", "riskLevel": "สูง"}, {"topic": "Follow-up Owner", "action": "ทุก Lead ต้องมี Sales Owner และ Follow-up Date", "detail": "เชื่อม Marketing กับ Sales ให้ไม่จบที่การจัดกิจกรรม", "risk": "Lead ไม่ถูกติดตามต่อ", "owner": "Sales / มิวตรวจ", "due": "", "status": "On Track", "progress": 45, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "Assign Owner ทุก Lead ใหม่ภายใน 3 วันหลัง Event", "evidence": "", "riskLevel": "สูง"}, {"topic": "Opportunity Tracking", "action": "ทำ Demo / Quotation / Project Opportunity Tracker เชื่อมจาก Lead ID", "detail": "วัดว่า Marketing สร้างโอกาสขายจริงหรือไม่", "risk": "Dashboard เห็นแค่จำนวน Lead แต่ไม่เห็นคุณภาพ", "owner": "มิว / Sales", "due": "", "status": "Planning", "progress": 20, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "สร้าง Opportunity ID และสถานะ Pipeline", "evidence": "", "riskLevel": "สูง"}]}, {"id": "STA-000", "core": "STA / Partner Management", "category": "โปรเจคหลัก", "name": "STA Monthly Strategic Follow-up", "summary": "ระบบประชุมและติดตาม STA รายเดือน ให้รู้ว่า STA รับผิดชอบอะไร ช่วยกลยุทธ์ไหน ขายอะไรในบ้าน และเชื่อมกับแผน Marketing / Sales อย่างไร", "owner": "มิว / STA / ผู้บริหาร", "status": "Critical", "priority": "P1", "due": "รายเดือน", "progress": 35, "actions": [{"topic": "Monthly Follow-up", "action": "จัดประชุม STA Follow-up ทุกเดือน พร้อม Minutes, Action, Owner, Due Date", "detail": "ต้องมี Agenda เช่น Product, Lead, Project, Online Trend, Support ที่ต้องการ", "risk": "ประชุมแล้วไม่มี Action ต่อ", "owner": "มิว / STA", "due": "", "status": "Critical", "progress": 30, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "นัดรอบประชุมประจำเดือนและเตรียม Agenda", "evidence": "", "riskLevel": "สูง"}, {"topic": "STA Responsibility Matrix", "action": "ทำตารางว่า STA รับผิดชอบอะไร ช่วยดูแลสินค้า/กลยุทธ์/ช่องทางไหน", "detail": "ระบุ STA Responsibility, Upright Responsibility, Support Needed", "risk": "บทบาทไม่ชัด ทำให้งานซ้ำหรือหลุด", "owner": "มิว / STA", "due": "", "status": "Planning", "progress": 20, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ทำ RACI ฉบับแรก", "evidence": "", "riskLevel": "สูง"}, {"topic": "Product Mapping", "action": "ทำ STA Product / Solution Mapping ว่า STA ขายอะไรในบ้านบ้าง และเกี่ยวข้องกับ Upright อย่างไร", "detail": "ใช้วางแผน Demo, Content, Event, Customer Visit", "risk": "ไม่รู้ว่าจะใช้ STA หนุนโอกาสขายตรงไหน", "owner": "STA / Sales / มิว", "due": "", "status": "Planning", "progress": 20, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "รวบรวม Product List และ Segment", "evidence": "", "riskLevel": "สูง"}, {"topic": "STA KPI Dashboard", "action": "ติดตาม Action ค้าง Lead จาก STA Project ที่เกี่ยวข้อง และประเด็นต้องตัดสินใจ", "detail": "ทำให้ความร่วมมือกับ STA วัดผลได้", "risk": "ทำงานกับ Partner แบบไม่มี KPI", "owner": "มิว", "due": "", "status": "Planning", "progress": 15, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "กำหนด KPI รายเดือน", "evidence": "", "riskLevel": "สูง"}]}, {"id": "MKT-ROI-000", "core": "Marketing Coordination", "category": "Event / Sponsor / ROI", "name": "Event ROI & Sponsor Efficiency Management", "summary": "ระบบบริหาร Event, Sponsor, MR, Cash Report และ AAR เพื่อให้กิจกรรมการตลาดลดต้นทุนอย่างน้อย 20% วัดผลได้ และต่อยอดเป็น Lead / Demo / Project", "owner": "มิว / น้อง / Marketing / Sales", "status": "Critical", "priority": "P1", "due": "รายเดือน", "progress": 45, "actions": [{"topic": "Event ROI", "action": "ทำ Event ROI Report ทุกกิจกรรม: Cost, People, Lead, Demo, Quotation, Opportunity Value, Rating", "detail": "เปลี่ยน Event จากงานกิจกรรมเป็นงานที่วัดผลทางธุรกิจ", "risk": "จัดงานแล้วไม่รู้ว่าคุ้มหรือไม่", "owner": "มิว / Marketing", "due": "", "status": "Critical", "progress": 35, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "กำหนดฟอร์ม Event ROI และใช้กับ Event ถัดไป", "evidence": "", "riskLevel": "สูง"}, {"topic": "Cost Reduction 20%", "action": "วางแผนลดต้นทุน Event ปีหน้าขั้นต่ำ 20% ทั้งค่าใช้จ่ายและกำลังคน", "detail": "เทียบ Budget vs Actual และสิ่งที่สามารถลดได้", "risk": "งบการตลาดสูงแต่ไม่เห็นผลลัพธ์", "owner": "มิว / Marketing", "due": "", "status": "Planning", "progress": 30, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "รวบรวมค่าใช้จ่าย Event ปีปัจจุบัน", "evidence": "", "riskLevel": "สูง"}, {"topic": "Sponsor Cash Report", "action": "ทำ Sponsor / Cash Report สำหรับรายการที่ลูกค้าสนับสนุน พร้อมสถานะเอกสารและใบเสร็จ", "detail": "คุมเงินสนับสนุน เอกสาร และการรายงานผู้บริหาร", "risk": "เอกสารไม่ครบหรือรายรับรายจ่ายไม่ชัด", "owner": "น้อง / มิวตรวจ", "due": "", "status": "On Track", "progress": 45, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "แยกสถานะ Waiting Approval / Waiting Receipt", "evidence": "", "riskLevel": "สูง"}, {"topic": "AAR Checklist", "action": "ทุก Event ต้องมี AAR: สิ่งที่ดี สิ่งที่ต้องแก้ Lead ที่ได้ และ Recommendation ทำต่อ/ปรับ/หยุด", "detail": "ใช้ตัดสินใจปีหน้าและสร้างฐานความรู้", "risk": "ทำซ้ำโดยไม่เรียนรู้จากงานเดิม", "owner": "มิว / Marketing", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ทำ Template AAR 1 หน้า", "evidence": "", "riskLevel": "สูง"}]}, {"id": "FY2027-000", "core": "FY2027 Strategy Roadmap", "category": "กลยุทธ์ / งบประมาณ", "name": "FY2027 Marketing Strategy & Budget Planning", "summary": "วางแผน Marketing ปี 2570 จากข้อมูลจริง ก่อนสิงหาคม โดยเชื่อมกิจกรรม งบประมาณ Lead, Event ROI, Online Ecosystem และ STA ให้ตอบเป้าหมายธุรกิจ", "owner": "มิว / ผู้บริหาร / Marketing / Sales", "status": "Planning", "priority": "P1", "due": "2026-08-01", "progress": 25, "actions": [{"topic": "FY2027 Analysis", "action": "วิเคราะห์กิจกรรมปีปัจจุบันก่อนสิงหาคม ว่าอะไรควรทำต่อ ปรับ หรือหยุด", "detail": "ใช้ข้อมูล Lead, Demo, Cost, Opportunity, Customer Feedback", "risk": "วางแผนปีหน้าจากความรู้สึก ไม่ใช่ข้อมูล", "owner": "มิว", "due": "2026-08-01", "status": "Planning", "progress": 20, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "รวบรวม Event และผลลัพธ์ทั้งหมด", "evidence": "", "riskLevel": "สูง"}, {"topic": "Project Selection Criteria", "action": "ตั้งเกณฑ์เลือก Project / กิจกรรมใหญ่ ต้องมีวัตถุประสงค์ชัด วัดผลได้ และไม่มากเกิน 100 ล้านตามกรอบที่ผู้บริหารให้", "detail": "ช่วยตัดกิจกรรมที่ไม่คุ้มค่า", "risk": "เลือกกิจกรรมไม่สอดคล้องกับกลยุทธ์", "owner": "ผู้บริหาร / มิว", "due": "", "status": "Planning", "progress": 15, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ร่างเกณฑ์คัดเลือกและเสนอผู้บริหาร", "evidence": "", "riskLevel": "สูง"}, {"topic": "Marketing Roadmap", "action": "ทำ Roadmap ช่องทาง Facebook, TikTok, YouTube, LINE OA, Website, Event, STA", "detail": "กำหนดบทบาทแต่ละช่องทางและ KPI", "risk": "ช่องทางทำงานแยกส่วน ไม่เชื่อม Lead", "owner": "Marketing / มิว", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ทำแผนรายไตรมาส", "evidence": "", "riskLevel": "สูง"}, {"topic": "Budget Planning", "action": "ทำงบประมาณปีหน้าโดยมี Target Lead, Cost per Lead, Cost per Demo และ ROI", "detail": "ใช้ข้อมูลงานจริงประกอบงบ", "risk": "งบไม่สัมพันธ์กับผลลัพธ์", "owner": "มิว / Marketing", "due": "", "status": "Planning", "progress": 20, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "แยก Budget ตาม Activity Type", "evidence": "", "riskLevel": "สูง"}]}, {"id": "DIGI-000", "core": "Digital / TikTok Ecosystem", "category": "Online Ecosystem", "name": "TikTok & Online Ecosystem Positioning", "summary": "วางตัวตน TikTok และช่องทางออนไลน์ใน Ecosystem ให้ชัดว่าใช้เพื่อ Awareness, Trust, Lead หรือ CRM และเชื่อมกับกิจกรรม Offline / Event", "owner": "มิว / Marketing", "status": "Planning", "priority": "P2", "due": "ต่อเนื่อง", "progress": 30, "actions": [{"topic": "TikTok Positioning", "action": "กำหนดตัวตน TikTok ว่าจะสื่อสาร Wow Technology, Behind the Scene, Medical Fact หรือ Case Study แบบใด", "detail": "ลดการพึ่ง Event อย่างเดียวและสร้าง Awareness ออนไลน์", "risk": "ทำคอนเทนต์ไม่มีทิศทาง ไม่เกิด Lead", "owner": "Marketing / มิว", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "สรุป Content Pillar 3-5 กลุ่ม", "evidence": "", "riskLevel": "สูง"}, {"topic": "Online Ecosystem", "action": "กำหนดบทบาท Facebook, TikTok, YouTube, LINE OA, Website ว่าแต่ละช่องทางทำหน้าที่อะไร", "detail": "เชื่อม Awareness -> Inquiry -> Lead -> Follow-up", "risk": "Online แยกส่วนและวัดผลไม่ได้", "owner": "Marketing", "due": "", "status": "Planning", "progress": 25, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ทำ Channel Role Matrix", "evidence": "", "riskLevel": "สูง"}, {"topic": "Content Inventory", "action": "สำรวจว่ามีอะไรอัปโหลดออนไลน์แล้วบ้าง และอะไรควรปรับปรุง", "detail": "ใช้ข้อมูลเดิมต่อยอด ลดงานซ้ำ", "risk": "มีคอนเทนต์เก่าแต่ไม่รู้คุณภาพ", "owner": "Marketing / น้อง", "due": "", "status": "On Track", "progress": 35, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ทำ Content Inventory", "evidence": "", "riskLevel": "สูง"}, {"topic": "Digital Lead Pathway", "action": "กำหนดเส้นทางจาก View / Inbox / Form / LINE OA ไปสู่ Lead Database", "detail": "ทำให้ Online สร้าง Lead ได้จริง", "risk": "ยอดวิวไม่กลายเป็น Lead", "owner": "Marketing / Sales", "due": "", "status": "Planning", "progress": 20, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ออกแบบ Form และ Owner Follow-up", "evidence": "", "riskLevel": "สูง"}]}, {"id": "DATA-000", "core": "Dashboard / Report / AI", "category": "Data / Automation", "name": "Executive Dashboard & AI Workflow", "summary": "ทำ Dashboard และ AI Workflow เพื่อช่วยสรุปประชุม จัด Priority ติดตาม Action ทำ Report และลดงานซ้ำ โดยฐานข้อมูลต้องมี Owner, Due Date, Status, Evidence ครบ", "owner": "มิว", "status": "On Track", "priority": "P2", "due": "ต่อเนื่อง", "progress": 50, "actions": [{"topic": "Master Tracker", "action": "รวมงานบริหาร การตลาด Lead STA Risk และ Dashboard เข้า Master Tracker เดียว", "detail": "เป็นฐานข้อมูลก่อนทำ Dashboard และ AI", "risk": "Dashboard สวยแต่ข้อมูลไม่ครบหรือไม่แม่น", "owner": "มิว", "due": "", "status": "On Track", "progress": 50, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ปรับ HTML ให้มีหมวดและ Priority ครบ", "evidence": "", "riskLevel": "สูง"}, {"topic": "Executive KPI Cards", "action": "เพิ่ม KPI Card เช่น P0 Critical, Decision Required, Lead, Hot Lead, Demo, Quotation, Opportunity, Overdue", "detail": "ให้ผู้บริหารเห็นภาพรวมเร็ว", "risk": "ผู้บริหารต้องถามข้อมูลซ้ำ", "owner": "มิว", "due": "", "status": "Planning", "progress": 35, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "กำหนด KPI ที่ต้องแสดงทุกสัปดาห์", "evidence": "", "riskLevel": "สูง"}, {"topic": "AI Priority", "action": "ใช้ AI ช่วยจัดกลุ่มงาน วิเคราะห์ความเสี่ยง และเสนอ Priority P0-P3", "detail": "ลดเวลาคัดงานและทำรายงาน", "risk": "AI แนะนำผิดถ้าข้อมูลต้นทางไม่ดี", "owner": "มิว", "due": "", "status": "Planning", "progress": 20, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "เริ่มจากสรุปประชุมและ Action Plan", "evidence": "", "riskLevel": "สูง"}, {"topic": "Weekly Executive Report", "action": "สร้างรายงานผู้บริหารรายสัปดาห์: งาน Critical, Decision, Lead, Event ROI, STA, Overdue", "detail": "ทำให้การติดตามเป็นระบบ", "risk": "ไม่มีรายงานรวม ทำให้ประเด็นหลุด", "owner": "มิว", "due": "", "status": "Planning", "progress": 30, "lastUpdate": "เพิ่มจากการจัด Priority งานบริหารและการตลาด", "nextAction": "ทำรูปแบบ Report 1 หน้า", "evidence": "", "riskLevel": "สูง"}]}];
+const cores = ["Executive Coordination", "Strategic Tracking / Internal Control / ISO / RISK", "Marketing Coordination"];
+const executiveSubTopics = ["Calendar Management","Meeting Coordination","Executive Follow-up","Document Support","Executive Budget & Expense"];
+const strategicSubTopics = ["Strategic Tracking","Internal Control","RISK","ISO"];
+const marketingSubTopics = [
+ "Project with STA",
+ "STA Organization Follow-up",
+ "Event Cost Reduction 20% FY2027",
+ "Event / Booth ROI Follow-up",
+ "Lead / Customer / Opportunity Follow-up",
+ "AAR Checklist & Post-event Report",
+ "Gimmick / Premium / Stock Usage",
+ "Marketing Online / Digital Ecosystem",
+ "Marketing KPI & Management Report",
+ "Sponsor / Budget / MR Control"
+];
+function normalizeExecutiveTopic(action,p){
+ const hay=[p?.id,p?.name,p?.category,p?.summary,action?.topic,action?.action,action?.detail,action?.risk,action?.nextAction].join(' ').toLowerCase();
+ if(executiveSubTopics.includes(action?.topic)) return action.topic;
+ if(hay.includes('calendar')||hay.includes('นัดหมาย')||hay.includes('ตาราง')) return 'Calendar Management';
+ if(hay.includes('meeting')||hay.includes('ประชุม')||hay.includes('minutes')||hay.includes('agenda')||hay.includes('วาระ')) return 'Meeting Coordination';
+ if(hay.includes('budget')||hay.includes('expense')||hay.includes('ค่าใช้จ่าย')||hay.includes('เบิก')||hay.includes('sponsor')||hay.includes('mr')||hay.includes('receipt')||hay.includes('ใบเสร็จ')||hay.includes('cash')) return 'Executive Budget & Expense';
+ if(hay.includes('document')||hay.includes('เอกสาร')||hay.includes('report')||hay.includes('dashboard')||hay.includes('ai')||hay.includes('data')||hay.includes('สไลด์')||hay.includes('evidence')||hay.includes('ข้อมูลประกอบ')) return 'Document Support';
+ return 'Executive Follow-up';
+}
+function executivePlaceholderAction(topic){
+ const detail={
+   'Calendar Management':'ดูแลตารางนัดหมายผู้บริหาร ประชุมภายใน/ภายนอก ลูกค้า คู่ค้า และหน่วยงาน',
+   'Meeting Coordination':'เตรียมวาระประชุม เอกสารประกอบ รายชื่อผู้เข้าร่วม และสรุปรายงานประชุม',
+   'Executive Follow-up':'ติดตามงานที่ผู้บริหารสั่งการจากประชุมหรือช่องทางต่าง ๆ',
+   'Document Support':'เตรียมเอกสาร ข้อมูล สไลด์ รายงาน หรือข้อมูลประกอบการตัดสินใจ',
+   'Executive Budget & Expense':'งานเบิกค่าใช้จ่ายและเอกสารประกอบของผู้บริหาร'
+ }[topic]||'โปรเจคย่อย';
+ return {id:uid(),topic,action:'กำหนด Action ของ '+topic,detail,risk:'ยังไม่ได้กำหนดรายละเอียด',owner:'มิว',due:'',status:'Planning',progress:10,lastUpdate:'',nextAction:'เพิ่มรายละเอียด Action',evidence:'',updates:[],riskLevel:'สูง'};
+}
+function consolidateExecutiveProjects(list){
+ const normalized=list||[];
+ let main=normalized.find(p=>p.id==='EXE-000') || normalized.find(p=>p.core==='Executive Coordination');
+ if(!main){
+   main={id:'EXE-000',core:'Executive Coordination',category:'โปรเจคหลัก',name:'Executive Coordination',summary:'ดูแลประสานงาน นัดหมาย ติดตามงาน และจัดเตรียมข้อมูลสนับสนุนฝ่ายบริหาร',owner:'มิว',status:'Planning',priority:'สูง',due:'ต่อเนื่อง',progress:10,actions:[]};
+ }
+ const mainId=main.id;
+ const mergedActions=[];
+ (main.actions||[]).forEach(a=>mergedActions.push({...a,topic:executiveSubTopics.includes(a.topic)?a.topic:normalizeExecutiveTopic(a,main)}));
+ normalized.forEach(p=>{
+   if(p.core==='Executive Coordination' && p.id!==mainId){
+     (p.actions||[]).forEach(a=>{
+       const topic=normalizeExecutiveTopic(a,p);
+       const originalTopic=a.topic||p.name||'Action';
+       const actionText=String(a.action||originalTopic||'Action');
+       mergedActions.push({...a,
+         id:a.id||uid(),
+         topic,
+         action:actionText.includes(p.name)?actionText:`[${p.name}] ${actionText}`,
+         detail:[`มาจากโปรเจคเดิม: ${p.id} - ${p.name}`,`หัวข้อเดิม: ${originalTopic}`,a.detail||p.summary||''].filter(Boolean).join(' | '),
+         updates:a.updates||[],
+         riskLevel:a.riskLevel||'สูง'
+       });
+     });
+   }
+ });
+ executiveSubTopics.forEach(t=>{if(!mergedActions.some(a=>a.topic===t)) mergedActions.push(executivePlaceholderAction(t));});
+ const cleanMain={...main,core:'Executive Coordination',category:'โปรเจคหลัก',name:'Executive Coordination',actions:mergedActions};
+ const others=normalized.filter(p=>!(p.core==='Executive Coordination' && p.id!==mainId));
+ const withoutOldMain=others.filter(p=>p.id!==mainId);
+ return [cleanMain,...withoutOldMain];
+}
+function normalizeStrategicTopic(action, project){
+ const s=[action?.topic, action?.action, action?.detail, action?.risk, project?.name, project?.category, project?.summary].join(' ').toLowerCase();
+ if(s.includes('iso') || s.includes('dar') || s.includes('document control') || s.includes('เอกสาร iso') || s.includes('qmr')) return 'ISO';
+ if(s.includes('risk') || s.includes('critical') || s.includes('decision') || s.includes('escalate') || s.includes('war room') || s.includes('overdue') || s.includes('ความเสี่ยง') || s.includes('critical')) return 'RISK';
+ if(s.includes('internal') || s.includes('control') || s.includes('audit') || s.includes('car') || s.includes('kpi') || s.includes('evidence') || s.includes('compliance') || s.includes('ควบคุม') || s.includes('ตรวจ')) return 'Internal Control';
+ return 'Strategic Tracking';
+}
+function strategicPlaceholderAction(topic){
+ const detail={
+   'Strategic Tracking':'ติดตามแผนกลยุทธ์ งานสำคัญ โครงการพิเศษ และเป้าหมายบริษัท',
+   'Internal Control':'ติดตามระบบควบคุมภายใน KPI Audit CAR Evidence และมาตรการป้องกัน',
+   'RISK':'ติดตามความเสี่ยง Critical Issue Overdue และประเด็นที่ต้อง Escalate ผู้บริหาร',
+   'ISO':'ประสานงานเอกสาร ISO DAR DC FM WI Procedure และหลักฐานที่เกี่ยวข้อง'
+ }[topic]||'โปรเจคย่อย';
+ return {id:uid(),topic,action:'กำหนด Action ของ '+topic,detail,risk:'ยังไม่ได้กำหนดรายละเอียด',owner:'มิว',due:'',status:'Planning',progress:10,lastUpdate:'',nextAction:'เพิ่มรายละเอียด Action',evidence:'',updates:[],riskLevel:'สูง'};
+}
+function consolidateStrategicProjects(list){
+ const normalized=list||[];
+ const coreName='Strategic Tracking / Internal Control / ISO / RISK';
+ let main=normalized.find(p=>p.id==='STR-000') || normalized.find(p=>p.core===coreName) || normalized.find(p=>String(p.core||'').includes('Strategic'));
+ if(!main){
+   main={id:'STR-000',core:coreName,category:'โปรเจคหลัก',name:coreName,summary:'ติดตามแผนกลยุทธ์ ระบบควบคุมภายใน ความเสี่ยง และ ISO ให้มี Owner, Due Date, Status และ Evidence ชัดเจน',owner:'มิว / QMR / Owner แต่ละฝ่าย',status:'Planning',priority:'สูง',due:'รายเดือน',progress:10,actions:[]};
+ }
+ const mainId=main.id;
+ const mergedActions=[];
+ (main.actions||[]).forEach(a=>mergedActions.push({...a,topic:strategicSubTopics.includes(a.topic)?a.topic:normalizeStrategicTopic(a,main)}));
+ normalized.forEach(p=>{
+   if(p.core===coreName && p.id!==mainId){
+     (p.actions||[]).forEach(a=>{
+       const topic=normalizeStrategicTopic(a,p);
+       const originalTopic=a.topic||p.name||'Action';
+       const actionText=String(a.action||originalTopic||'Action');
+       mergedActions.push({...a,
+         id:a.id||uid(),
+         topic,
+         action:actionText.includes(p.name)?actionText:`[${p.name}] ${actionText}`,
+         detail:[`มาจากโปรเจคเดิม: ${p.id} - ${p.name}`,`หัวข้อเดิม: ${originalTopic}`,a.detail||p.summary||''].filter(Boolean).join(' | '),
+         updates:a.updates||[],
+         riskLevel:a.riskLevel||'สูง'
+       });
+     });
+   }
+ });
+ strategicSubTopics.forEach(t=>{if(!mergedActions.some(a=>a.topic===t)) mergedActions.push(strategicPlaceholderAction(t));});
+ const cleanMain={...main,core:coreName,category:'โปรเจคหลัก',name:coreName,actions:mergedActions};
+ const others=normalized.filter(p=>!(p.core===coreName && p.id!==mainId));
+ const withoutOldMain=others.filter(p=>p.id!==mainId);
+ return [cleanMain,...withoutOldMain];
+}
+
+function normalizeMarketingTopic(action, project){
+ const s=[action?.topic, action?.action, action?.detail, action?.risk, action?.nextAction, project?.id, project?.name, project?.category, project?.summary].join(' ').toLowerCase();
+ if(marketingSubTopics.includes(action?.topic)) return action.topic;
+ if(s.includes('sponsor') || s.includes('budget') || s.includes('mr') || s.includes('pr') || s.includes('po') || s.includes('receipt') || s.includes('ใบเสร็จ') || s.includes('งบ') || s.includes('เบิก') || s.includes('ค่าใช้จ่าย')) return 'Sponsor / Budget / MR Control';
+ if(s.includes('kpi') || s.includes('report') || s.includes('management report') || s.includes('monthly') || s.includes('รายงานผู้บริหาร')) return 'Marketing KPI & Management Report';
+ if(s.includes('gimmick') || s.includes('premium') || s.includes('stock') || s.includes('ของแจก') || s.includes('เบิกจ่าย') || s.includes('คงเหลือ')) return 'Gimmick / Premium / Stock Usage';
+ if(s.includes('online') || s.includes('digital') || s.includes('tiktok') || s.includes('facebook') || s.includes('website') || s.includes('line oa') || s.includes('ads') || s.includes('content')) return 'Marketing Online / Digital Ecosystem';
+ if(s.includes('aar') || s.includes('post-event') || s.includes('post event') || s.includes('checklist') || s.includes('หลังงาน') || s.includes('บทเรียน')) return 'AAR Checklist & Post-event Report';
+ if(s.includes('lead') || s.includes('customer') || s.includes('opportunity') || s.includes('demo') || s.includes('quotation') || s.includes('pipeline') || s.includes('ลูกค้า') || s.includes('โอกาส')) return 'Lead / Customer / Opportunity Follow-up';
+ if(s.includes('roi') || s.includes('booth') || s.includes('event') || s.includes('workshop') || s.includes('contest') || s.includes('สัมมนา') || s.includes('บูธ')) return 'Event / Booth ROI Follow-up';
+ if(s.includes('cost reduction') || s.includes('20%') || s.includes('fy2027') || s.includes('ปี 2570') || s.includes('ลดต้นทุน')) return 'Event Cost Reduction 20% FY2027';
+ if(s.includes('organization') || s.includes('mapping') || s.includes('responsibility') || s.includes('raci') || s.includes('product mapping') || s.includes('monthly follow-up')) return 'STA Organization Follow-up';
+ if(s.includes('sta')) return 'Project with STA';
+ return 'Marketing KPI & Management Report';
+}
+function marketingTemplateActions(topic){
+ const base={due:'',evidence:'',updates:[],riskLevel:'สูง',lastUpdate:'เพิ่มจากโครงสร้าง Marketing Coordination 10 โปรเจคย่อย'};
+ const map={
+  'Project with STA':[
+   ['รวบรวม Project ที่เกี่ยวข้องกับ STA','ทำรายการ Project/Activity ที่ต้องประสาน STA พร้อมสถานะและ Owner','มิว / STA / Sales','Critical','สรุปรายการ Project with STA และกำหนด Owner'],
+   ['กำหนด Action ร่วม Upright + STA','ระบุสิ่งที่ Upright ต้องทำ สิ่งที่ STA ต้องทำ และ Due Date','มิว / STA','Planning','ทำ Action Matrix ร่วมกัน'],
+   ['สรุปประเด็นที่ต้อง Escalate ผู้บริหาร','รวบรวมปัญหา/ความเสี่ยงที่กระทบ Project หรือ Sales','มิว','Planning','ทำ STA Issue Log']
+  ],
+  'STA Organization Follow-up':[
+   ['ทำ STA Responsibility Matrix','ระบุผู้รับผิดชอบ Product/Solution/Project ของ STA ให้ชัด','มิว / STA','Planning','ขอรายชื่อผู้ประสานงานและขอบเขตงานจาก STA'],
+   ['ประชุม STA Follow-up รายเดือน','กำหนด Agenda, KPI, Action และ Next Follow-up','มิว / STA','On Track','ตั้งรอบประชุมประจำเดือน'],
+   ['ทำ STA Product / Solution Mapping','รู้ว่า STA ขายอะไรในบ้านและเชื่อมกับแผน MKT อย่างไร','มิว / Product / STA','Planning','ทำตาราง Product Mapping']
+  ],
+  'Event Cost Reduction 20% FY2027':[
+   ['รวบรวมต้นทุน Event ปีปัจจุบัน','แยกค่าใช้จ่าย เงิน คน เวลา Outsource และ Gimmick','มิว / น้อง / Marketing','Planning','รวบรวม Budget vs Actual ทุก Event'],
+   ['วิเคราะห์กิจกรรมที่ควรทำต่อ/ปรับ/หยุด','ดูจาก Lead, Demo, Opportunity, ROI และความคุ้มค่า','มิว / Marketing','Planning','ทำคะแนน Event 1-5 ดาว'],
+   ['เสนอแผนลดต้นทุน Event อย่างน้อย 20%','กำหนดแนวทางลดต้นทุนทั้งค่าใช้จ่ายและทรัพยากรคน','มิว / ผู้บริหาร','Critical','ทำ Proposal FY2027 Event Cost Reduction']
+  ],
+  'Event / Booth ROI Follow-up':[
+   ['ทำ Event ROI Report ทุกกิจกรรม','วัด Cost, Lead, Demo, Quotation, Opportunity Value และ Rating','มิว / Marketing','Critical','ใช้แบบฟอร์ม ROI กับ Event ถัดไป'],
+   ['ติดตาม Lead หลัง Event / Booth','แยก Hot Lead, Warm Lead และส่งต่อ Sales Owner','มิว / Sales','On Track','Assign Owner ทุก Lead'],
+   ['สรุป Recommendation ทำต่อ/ปรับ/หยุด','ใช้ผล ROI ตัดสินใจ Event ปีถัดไป','มิว','Planning','สรุป Recommendation ภายใน 7 วันหลังงาน']
+  ],
+  'Lead / Customer / Opportunity Follow-up':[
+   ['สร้าง Lead Database กลาง','เก็บ Lead ทุกช่องทาง Event, Online, STA, Line OA, Website','มิว / Sales','Critical','กำหนด Field Lead Master'],
+   ['ทำ Lead Scoring และ Owner Assignment','ให้คะแนน Lead และกำหนดผู้ติดตามทุก Lead','มิว / Sales','Planning','กำหนดเกณฑ์ Hot/Warm/Cold'],
+   ['เชื่อม Lead ไป Demo / Quotation / Project','ติดตาม Lead จนเกิด Demo, เสนอราคา หรือ Project Opportunity','Sales / มิว','Planning','ทำ Opportunity Tracker']
+  ],
+  'AAR Checklist & Post-event Report':[
+   ['ทำ AAR Checklist มาตรฐาน','ทุก Event ต้องมี Objective, Result, Lead, Cost, Photo, Issue, Recommendation','มิว / Marketing','Planning','ทำ Template AAR 1 หน้า'],
+   ['เก็บ Evidence หลังงานให้ครบ','ภาพถ่าย รายชื่อผู้เข้าร่วม ใบเสร็จ ค่าใช้จ่าย และเอกสารอนุมัติ','น้อง / มิวตรวจ','Planning','ทำ Evidence Checklist'],
+   ['สรุปบทเรียนและ Action ต่อ','ระบุสิ่งที่ดี สิ่งที่ต้องแก้ และ Action สำหรับงานถัดไป','มิว','Planning','สรุปภายใน 7 วันหลังงาน']
+  ],
+  'Gimmick / Premium / Stock Usage':[
+   ['ทำ Gimmick Stock Card','แยกรับเข้า เบิกออก ใช้จริง คืน และคงเหลือ','น้อง / มิวตรวจ','Planning','นับ Stock ตั้งต้น'],
+   ['ผูก Gimmick กับ Event/Activity','รู้ว่าของแจกถูกใช้กับงานไหน จำนวนเท่าไร และผลลัพธ์คืออะไร','น้อง','Planning','เพิ่มช่อง Activity ID'],
+   ['รายงานคงเหลือและจุดสั่งซื้อ','ป้องกันของไม่พอหรือซื้อซ้ำโดยไม่จำเป็น','น้อง / มิวตรวจ','Planning','ทำ Monthly Gimmick Report']
+  ],
+  'Marketing Online / Digital Ecosystem':[
+   ['กำหนดบทบาทช่องทาง Online','ระบุหน้าที่ของ Facebook, TikTok, YouTube, LINE OA, Website','มิว / Marketing','Planning','ทำ Channel Role Matrix'],
+   ['วาง TikTok / Content Positioning','กำหนด Content Pillar เช่น Wow Technology, Medical Fact, Case Study','Marketing','Planning','ทำ Content Pillar 3-5 กลุ่ม'],
+   ['เชื่อม Online Inquiry เข้าสู่ Lead Database','Inbox/Form/LINE OA ต้องถูกเก็บเป็น Lead และมี Owner ตามต่อ','Marketing / Sales','Critical','ออกแบบ Online Lead Pathway']
+  ],
+  'Marketing KPI & Management Report':[
+   ['ทำ Monthly Marketing Management Report','สรุป Lead, Event ROI, Cost, Demo, Quotation, Opportunity, STA, Online','มิว','On Track','กำหนดรูปแบบรายงานประจำเดือน'],
+   ['กำหนด KPI หลักของ MKT','เช่น Lead, Hot Lead, Demo, Cost per Lead, Opportunity Value, Event Rating','มิว / ผู้บริหาร','Planning','เสนอ KPI Set ให้ผู้บริหารอนุมัติ'],
+   ['ทำ Dashboard ผู้บริหารด้าน Marketing','ให้ผู้บริหารเห็นผลกิจกรรมและตัดสินใจงบปีหน้า','มิว','Planning','เชื่อมข้อมูลจาก Action/Lead/Event ROI']
+  ],
+  'Sponsor / Budget / MR Control':[
+   ['ทำ Sponsor / Budget / MR Tracker','ติดตามอนุมัติ ใช้จริง เอกสาร ใบเสร็จ และสถานะปิดงบ','มิว / น้อง / บัญชี','Critical','แยก Waiting Approval / Waiting Receipt'],
+   ['ทำ Checklist เอกสารก่อนส่งอนุมัติ','Sponsor, MR, PR/PO, ใบเสนอราคา, 3 คู่เทียบ, ใบเสร็จ','น้อง / มิวตรวจ','Planning','จัดทำ Checklist กลาง'],
+   ['สรุปงบประมาณเทียบใช้จริง','Budget vs Actual ต่อ Event / Activity เพื่อป้องกันงบบานปลาย','มิว / บัญชี','Planning','ทำ Monthly Budget Control Report']
+  ]
+ };
+ return (map[topic]||[]).map((x,idx)=>({id:uid(),topic,action:x[0],detail:x[1],owner:x[2],status:x[3],progress:getStatusProgress(x[3]),risk:'หากไม่มีการติดตาม จะทำให้ Marketing วัดผลไม่ได้หรือเอกสาร/งบประมาณหลุด',nextAction:x[4],...base}));
+}
+function marketingPlaceholderAction(topic){
+ const acts=marketingTemplateActions(topic);
+ return acts[0]||{id:uid(),topic,action:'กำหนด Action ของ '+topic,detail:'โปรเจคย่อย Marketing Coordination',risk:'ยังไม่ได้กำหนดรายละเอียด',owner:'มิว',due:'',status:'Planning',progress:10,lastUpdate:'',nextAction:'เพิ่มรายละเอียด Action',evidence:'',updates:[],riskLevel:'สูง'};
+}
+function consolidateMarketingProjects(list){
+ const normalized=list||[];
+ const coreName='Marketing Coordination';
+ let main=normalized.find(p=>p.id==='MKT-MGT-000') || normalized.find(p=>p.core===coreName && !String(p.id||'').startsWith('MKT-FLOW')) || normalized.find(p=>String(p.core||'').includes('Marketing'));
+ if(!main){
+   main={id:'MKT-MGT-000',core:coreName,category:'โปรเจคหลัก',name:'Marketing Coordination',summary:'ประสานงานการตลาดที่เกี่ยวข้องกับผู้บริหาร Event, STA, Lead, Online, Budget, Gimmick, KPI และรายงานผล',owner:'มิว / น้อง / Marketing / Sales',status:'Planning',priority:'P1',due:'รายเดือน',progress:10,actions:[]};
+ }
+ const mainId=main.id;
+ const mergedActions=[];
+ (main.actions||[]).forEach(a=>{
+   const topic=marketingSubTopics.includes(a.topic)?a.topic:normalizeMarketingTopic(a,main);
+   if(!String(a.topic||'').startsWith('SOP-MKT')) mergedActions.push({...a,topic});
+ });
+ normalized.forEach(p=>{
+   if(p.core===coreName && p.id!==mainId && !String(p.id||'').startsWith('MKT-FLOW')){
+     (p.actions||[]).forEach(a=>{
+       if(String(a.topic||'').startsWith('SOP-MKT')) return;
+       const topic=normalizeMarketingTopic(a,p);
+       const originalTopic=a.topic||p.name||'Action';
+       const actionText=String(a.action||originalTopic||'Action');
+       mergedActions.push({...a,
+         id:a.id||uid(),
+         topic,
+         action:actionText.includes(p.name)?actionText:`[${p.name}] ${actionText}`,
+         detail:[`มาจากโปรเจคเดิม: ${p.id} - ${p.name}`,`หัวข้อเดิม: ${originalTopic}`,a.detail||p.summary||''].filter(Boolean).join(' | '),
+         updates:a.updates||[],
+         riskLevel:a.riskLevel||'สูง'
+       });
+     });
+   }
+ });
+ marketingSubTopics.forEach(t=>{if(!mergedActions.some(a=>a.topic===t)) mergedActions.push(...marketingTemplateActions(t));});
+ const cleanMain={...main,core:coreName,category:'โปรเจคหลัก',name:'Marketing Coordination',actions:mergedActions};
+ const withoutMktFlow=normalized.filter(p=>!String(p.id||'').startsWith('MKT-FLOW'));
+ const others=withoutMktFlow.filter(p=>!(p.core===coreName && p.id!==mainId));
+ const withoutOldMain=others.filter(p=>p.id!==mainId);
+ return [cleanMain,...withoutOldMain];
+}
+let projects = loadData(); let currentCore=''; let currentProjectId=null; let currentActionIndex=null; let currentDrawerTopic=''; let editingProjectId=null; let draggedPayload=null;
+function uid(){return Math.random().toString(36).slice(2,8)}
+function normalizeCoreName(core, name, category){
+ const s=[core,name,category].join(' ').toLowerCase();
+ if(s.includes('executive') || s.includes('ผู้บริหาร') || s.includes('งบประมาณ/ส่งมอบ')) return 'Executive Coordination';
+ if(s.includes('strategic') || s.includes('internal') || s.includes('iso') || s.includes('risk') || s.includes('critical') || s.includes('dashboard') || s.includes('report') || s.includes('ai') || s.includes('data') || s.includes('kpi') || s.includes('audit') || s.includes('car')) return 'Strategic Tracking / Internal Control / ISO / RISK';
+ return 'Marketing Coordination';
+}
+function normalizeProjects(list){
+ const normalized=(list||[]).map(p=>{
+   const oldCore=p.core||'';
+   const normalizedCore=normalizeCoreName(oldCore,p.name,p.category);
+   const oldCategory=p.category||'';
+   const newCategory = cores.includes(oldCore) ? oldCategory : (oldCategory ? oldCategory+' / '+oldCore : oldCore);
+   return {...p, core: normalizedCore, category: newCategory||'Project ย่อย', actions:(p.actions||[]).map(a=>({...a,id:a.id||uid(),updates:a.updates||[],riskLevel:a.riskLevel||'สูง'}))};
+ });
+ return consolidateMarketingProjects(consolidateStrategicProjects(consolidateExecutiveProjects(normalized)));
+}
+const DATA_SCHEMA_VERSION='V25';
+const STORAGE_KEY='uprightExecDashboardV25';
+const LEGACY_STORAGE_KEYS=['uprightExecDashboardV4','uprightExecDashboardV3'];
+function safeBaselineProjects(){return normalizeProjects(JSON.parse(JSON.stringify(seedProjects)))}
+function hasUsableData(list){return Array.isArray(list) && list.length>=3 && list.some(p=>(p.actions||[]).length>0)}
+function unwrapStoredData(parsed){return Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.projects)?parsed.projects:null)}
+function mergeBaselineIfNeeded(list){
+ const base=safeBaselineProjects();
+ if(!hasUsableData(list)) return base;
+ const clean=normalizeProjects(list);
+ const ids=new Set(clean.map(p=>p.id));
+ base.forEach(bp=>{if(!ids.has(bp.id)) clean.push(bp)});
+ return normalizeProjects(clean);
+}
+function loadData(){
+ try{
+   const raw=localStorage.getItem(STORAGE_KEY);
+   if(raw){const parsed=JSON.parse(raw); const data=unwrapStoredData(parsed); if(hasUsableData(data)) return mergeBaselineIfNeeded(data)}
+ }catch(e){console.warn('Load current storage failed, fallback to clean baseline', e)}
+ // ใช้ baseline ใหม่เป็นหลัก เพื่อไม่ให้ข้อมูลเก่าจากไฟล์เวอร์ชันก่อนค้างและทำให้ระบบไม่ไหล
+ return safeBaselineProjects();
+}
+function saveData(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:DATA_SCHEMA_VERSION,updatedAt:new Date().toISOString(),projects}))}
+ catch(e){console.warn('Save localStorage failed',e)}
+}
+function normalizeProgressForAll(){projects.forEach(p=>{(p.actions||[]).forEach(a=>{a.progress=getStatusProgress(a.status)}); recalcProject(p)})}
+function recalcProject(p){const acts=p.actions||[]; p.progress=Math.round(acts.reduce((s,x)=>s+Number(x.progress||0),0)/(acts.length||1)); p.status=acts.some(x=>x.status==='Critical')?'Critical':acts.every(x=>['Done','Closed','Cancelled'].includes(x.status))?'Closed':acts.some(x=>(x.status||'').includes('Waiting'))?'Waiting Approval':'On Track'}
+function repairDashboardData(){
+ projects=mergeBaselineIfNeeded(projects);
+ normalizeProgressForAll();
+ saveData();
+ renderAll();
+ showToast('ซ่อมข้อมูลและรีเฟรชระบบแล้ว');
+}
+function resetDashboardData(){
+ if(!confirm('ต้องการล้างข้อมูลค้างใน Browser แล้วโหลดข้อมูลตั้งต้นใหม่ใช่หรือไม่?')) return;
+ try{localStorage.removeItem(STORAGE_KEY); LEGACY_STORAGE_KEYS.forEach(k=>localStorage.removeItem(k));}catch(e){}
+ projects=safeBaselineProjects();
+ normalizeProgressForAll();
+ saveData();
+ currentCore=''; currentProjectId=null; currentActionIndex=null; currentDrawerTopic=''; editingProjectId=null;
+ closeDrawer();
+ renderAll();
+ showView('dashboard');
+ showToast('รีเซ็ตข้อมูลค้างและโหลดข้อมูลใหม่แล้ว');
+}
+normalizeProgressForAll(); saveData();
+function applyStatusProgressToForm(){const st=document.getElementById('aStatus')?.value||'Planning'; const v=getStatusProgress(st); const inp=document.getElementById('aProgress'); const hint=document.getElementById('aProgressHint'); if(inp)inp.value=v; if(hint)hint.textContent=`${st} = ${v}% ตามเกณฑ์มาตรฐาน`}
+function normStatus(s){return (s||'').replace(/\s+/g,'')||'empty'}
+function badge(s){return `<span class="pill s-${normStatus(s)}">${s||'-'}</span>`}
+function priority(p){const high=['สูง','P0','P1'].includes(p);return `<span class="pill ${high?'p-high':'p-mid'}">${p||'-'}</span>`}
+function progressBar(v){v=Number(v||0);return `<div class="bar"><span style="width:${Math.max(0,Math.min(100,v))}%"></span></div><div class="muted" style="font-size:12px;margin-top:4px">${v}%</div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function allActions(){return projects.flatMap(p=>(p.actions||[]).map((a,i)=>({p,a,i})))}
+function projectStats(p){let acts=p.actions||[]; let total=acts.length; let critical=acts.filter(x=>x.status==='Critical').length; let waiting=acts.filter(x=>(x.status||'').includes('Waiting')).length; let done=acts.filter(x=>['Done','Closed'].includes(x.status)).length; return {total,critical,waiting,done}}
+function renderSelects(){['dashCore','projCore','actionCore','calCore','kanbanCore','newCore'].forEach(id=>{const el=document.getElementById(id); if(!el)return; const cur=el.value; el.innerHTML=(id==='newCore'?'':'<option value="">ทุกโปรเจคหลัก</option>')+cores.map(c=>`<option>${c}</option>`).join(''); if(cur)el.value=cur}); const owners=[...new Set(projects.map(p=>p.owner).filter(Boolean))]; document.getElementById('projOwner').innerHTML='<option value="">ทุกผู้รับผิดชอบ</option>'+owners.map(o=>`<option>${esc(o)}</option>`).join(''); const ko=document.getElementById('kanbanOwner'); if(ko) ko.innerHTML='<option value="">ทุก Owner</option>'+owners.map(o=>`<option>${esc(o)}</option>`).join('')}
+function renderAll(){renderSelects(); ensureMktFlowData(); renderDashboard(); renderProjects(); renderActionsView(); renderCalendar(); renderKanban(); renderMktFlow(); renderReport()}
+function showView(id){const target=document.getElementById(id); if(!target){console.warn('ไม่พบหน้าที่ต้องการเปิด:',id);return} document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));target.classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titleMap={dashboard:'Dashboard สรุปผู้บริหาร',projects:'Project Tracker',actionsView:'Action Plan',calendar:'Calendar / Due Date',kanban:'Task Board',mktFlow:'MKT Flow / Org Chart',report:'Executive Report'};const title=document.getElementById('pageTitle'); if(title) title.textContent=titleMap[id]||'Dashboard'; if(id==='calendar')renderCalendar(); if(id==='report')renderReport(); if(id==='kanban')renderKanban(); if(id==='mktFlow')renderMktFlow()}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function renderDashboard(){
+ const acts=allActions();
+ const critical=acts.filter(x=>x.a.status==='Critical').length;
+ const waiting=acts.filter(x=>(x.a.status||'').includes('Waiting')).length;
+ const overdue=acts.filter(x=>isOverdue(x.a.due)&&!['Done','Closed'].includes(x.a.status)).length;
+ const leadCount=acts.filter(x=>JSON.stringify(x).toLowerCase().includes('lead')||JSON.stringify(x).toLowerCase().includes('opportunity')||JSON.stringify(x).toLowerCase().includes('demo')).length;
+ const staCount=acts.filter(x=>JSON.stringify(x).toLowerCase().includes('sta')).length;
+ const avg=Math.round(projects.reduce((s,p)=>s+Number(p.progress||0),0)/(projects.length||1));
+ const kpis=[
+   ['โปรเจคทั้งหมด',projects.length,'คลิกเพื่อดู Project Tracker','projectsAll'],
+   ['Action ทั้งหมด',acts.length,'งานย่อยทุกหมวด','actionsAll'],
+   ['Critical / P0',critical,'คลิกเพื่อดูเฉพาะงาน Critical','critical'],
+   ['Waiting Decision',waiting,'คลิกเพื่อดูงานรอข้อมูล/อนุมัติ','waiting'],
+   ['Overdue',overdue,'คลิกเพื่อดูงานเลยกำหนด','overdue'],
+   ['Lead / Opportunity',leadCount,'คลิกเพื่อดู Lead / Demo / Opportunity','lead'],
+   ['STA Follow-up',staCount,'คลิกเพื่อดูงาน STA','sta'],
+   ['Progress เฉลี่ย',avg+'%','ภาพรวมทุกโปรเจค','dashboard']
+ ];
+ document.getElementById('kpiCards').innerHTML=kpis.map((k,i)=>`<div class="card kpi" onclick="dashboardKpiClick('${k[3]}')"><div class="label">${k[0]}</div><div class="num">${k[1]}</div><div class="hint">${k[2]}</div></div>`).join('');
+ const q=(document.getElementById('dashSearch').value||'').toLowerCase(), c=document.getElementById('dashCore').value, st=document.getElementById('dashStatus').value;
+ let rows=projects.filter(p=>(!c||p.core===c)&&(!st||p.status===st)&&(!q||JSON.stringify(p).toLowerCase().includes(q)));
+ document.getElementById('monitorTable').innerHTML=`<table><thead><tr><th>รหัส</th><th>โปรเจค / ภาพใหญ่</th><th>Owner</th><th>Status</th><th>Critical</th><th>Progress</th><th>Actions</th></tr></thead><tbody>${rows.map(p=>{let s=projectStats(p);return `<tr class="clickable" onclick="openProject('${p.id}')"><td><b>${esc(p.id)}</b><br><span class="muted">${esc(p.category)}</span></td><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.summary)}</span></td><td>${esc(p.owner)}</td><td>${badge(p.status)}</td><td>${s.critical}</td><td>${progressBar(p.progress)}</td><td>${s.total}</td></tr>`}).join('')}</tbody></table>`;
+ document.getElementById('escalateList').innerHTML=acts.filter(x=>x.a.status==='Critical').slice(0,6).map(x=>`<div class="notice"><b>${esc(x.a.topic)}: ${esc(x.a.action)}</b><br><span class="muted">${esc(x.p.name)} • Owner: ${esc(x.a.owner)} • Next: ${esc(x.a.nextAction)}</span></div>`).join('')||'<div class="empty">ไม่มีงาน Critical</div>';
+ document.getElementById('criteriaBox').innerHTML='<p><b>Critical</b> = เสี่ยงกระทบเวลา/งบ/ผู้บริหาร ต้อง Follow-up ถี่</p><p><b>Waiting</b> = รอข้อมูลหรืออนุมัติ ต้องระบุผู้ที่รอ</p><p><b>Done</b> = 95% รอ Evidence/ยืนยันขั้นสุดท้าย</p><p><b>Closed</b> = 100% ต้องมี Evidence ครบ</p><p><b>Critical</b> = 35% เพื่อให้เห็นว่ายังต้องเร่งแก้</p>';
+}
+function clearActionFilters(){
+ ['actionSearch','actionCore','actionStatus'].forEach(id=>{const el=document.getElementById(id); if(el) el.value=''});
+}
+function dashboardKpiClick(type){
+ if(type==='projectsAll'){
+   currentCore='';
+   const el=document.getElementById('projCore'); if(el) el.value='';
+   showView('projects'); renderProjects(); return;
+ }
+ if(type==='actionsAll'){
+   clearActionFilters(); showView('actionsView'); renderActionsView(); return;
+ }
+ if(type==='critical'){
+   clearActionFilters(); showView('actionsView');
+   const st=document.getElementById('actionStatus'); if(st) st.value='Critical';
+   renderActionsView(); return;
+ }
+ if(type==='waiting'){
+   clearActionFilters(); showView('actionsView');
+   const q=document.getElementById('actionSearch'); if(q) q.value='Waiting';
+   renderActionsView(); return;
+ }
+ if(type==='overdue'){
+   showOverdueActions(); return;
+ }
+ if(type==='lead'){
+   clearActionFilters(); showView('actionsView');
+   const q=document.getElementById('actionSearch'); if(q) q.value='lead';
+   renderActionsView(); return;
+ }
+ if(type==='sta'){
+   clearActionFilters(); showView('actionsView');
+   const q=document.getElementById('actionSearch'); if(q) q.value='sta';
+   renderActionsView(); return;
+ }
+ showView('dashboard');
+}
+
+function projectTopics(p){const map={}; (p.actions||[]).forEach(a=>{const t=a.topic||'ไม่ระบุหมวด'; if(!map[t]) map[t]={total:0,critical:0,due:''}; map[t].total++; if(a.status==='Critical') map[t].critical++; if(!map[t].due && dateKey(a.due)) map[t].due=a.due}); return Object.entries(map).map(([topic,info])=>({topic,...info}))}
+function renderSubProjectPanel(core){
+ const box=document.getElementById('subProjectPanel');
+ if(!box)return;
+ // V13: ซ่อนหน้าโปรเจคย่อยแบบการ์ดตามคำขอ ให้เหลือการแสดงผลโปรเจคย่อยในตารางหลักเท่านั้น
+ box.style.display='none';
+ box.innerHTML='';
+}
+function clearCoreSelection(){currentCore=''; const el=document.getElementById('projCore'); if(el)el.value=''; renderProjects()}
+function openProjectActions(pid,topic=''){currentDrawerTopic=topic||''; openProject(pid); const p=projects.find(x=>x.id===pid); if(p){renderDrawerActions(p,topic); showTab('actions')}}
+function openProjectCalendar(pid,topic=''){const p=projects.find(x=>x.id===pid); if(!p){showView('calendar');return} const hit=(p.actions||[]).find(a=>(!topic||a.topic===topic)&&dateKey(a.due)); if(hit){const idx=p.actions.indexOf(hit); openCalendarDate(dateKey(hit.due),pid,idx)}else{showView('calendar'); const coreFilter=document.getElementById('calCore'); if(coreFilter){coreFilter.value=p.core} renderCalendar()}}
+function topicStatus(items){
+ if(!items.length)return 'Planning';
+ if(items.some(x=>x.status==='Critical'))return 'Critical';
+ if(items.some(x=>(x.status||'').includes('Waiting')))return items.find(x=>(x.status||'').includes('Waiting')).status;
+ if(items.every(x=>['Done','Closed'].includes(x.status)))return 'Done';
+ if(items.some(x=>x.status==='On Track'))return 'On Track';
+ if(items.some(x=>x.status==='In Progress'))return 'In Progress';
+ return items[0].status||'Planning';
+}
+function topicProgress(items){return Math.round(items.reduce((s,x)=>s+Number(x.progress||0),0)/(items.length||1))}
+function topicDue(items){
+ const dated=items.map((a,i)=>({a,i,k:dateKey(a.due)})).filter(x=>x.k).sort((x,y)=>x.k.localeCompare(y.k));
+ return dated[0]||null;
+}
+function topicOwners(items){return [...new Set(items.map(a=>a.owner).filter(Boolean))].join(' / ')||'-'}
+function renderProjectRow(p){
+ const added=p.isCustomProject?' project-added-row':'';
+ const safeId=String(p.id).replace(/'/g,"\'");
+ return `<tr class="clickable${added}" draggable="true" ondragstart="dragProjectStart(event,'${safeId}')" ondragend="clearDragState()" ondragover="allowDragDrop(event)" ondragleave="clearDragState()" ondrop="dropActionToProject(event,'${safeId}')" onclick="openProject('${safeId}')"><td><span class="drag-handle" title="ลากเพื่อย้ายหมวด">☰</span><b>${esc(p.id)}</b><br><span class="muted">${esc(p.category||'โปรเจค')}</span>${p.isCustomProject?'<br><span class="pill s-Done">เพิ่มเอง</span>':''}</td><td><span class="pill s-OnTrack">${esc(p.core)}</span><br><br><b>${esc(p.name)}</b><br><span class="muted">${esc(p.summary||'-')}</span><div class="drop-hint">ลาก Action มาวางที่แถวนี้เพื่อย้ายเข้าโปรเจคนี้</div></td><td>${esc(p.owner||'-')}</td><td>${badge(p.status)}</td><td>${priority(p.priority)}</td><td>${dueLink(p.due,p.id,-1)}</td><td>${progressBar(p.progress)}</td><td><b>${(p.actions||[]).length}</b><div class="mini-actions"><button class="btn small success" onclick="event.stopPropagation(); openProjectActions('${safeId}')">Action Plan</button><button class="btn small" onclick="event.stopPropagation(); openProjectCalendar('${safeId}')">Calendar</button><button class="btn small ghost-primary" onclick="event.stopPropagation(); editProject('${safeId}')">แก้ไข</button><button class="btn small ghost-danger" onclick="event.stopPropagation(); deleteProject('${safeId}')">ลบ</button></div></td></tr>`
+}
+function renderSubProjectTableRow(p,t,idx){
+ const items=(p.actions||[]).filter(a=>(a.topic||'ไม่ระบุหมวด')===t.topic);
+ const status=topicStatus(items), progress=topicProgress(items), owners=topicOwners(items), due=topicDue(items);
+ const done=items.filter(x=>['Done','Closed'].includes(x.status)).length;
+ const detail=items[0]?.detail||items[0]?.action||p.summary||'โปรเจคย่อย';
+ const safeTopic=String(t.topic||'').replace(/'/g,"\\'");
+ const safeId=String(p.id||'').replace(/'/g,"\\'");
+ const code=`${p.id}-${String(idx+1).padStart(2,'0')}`;
+ const dragHint='<div class="drop-hint">ลาก Action มาวางที่แถวนี้เพื่อย้ายเข้าโปรเจคย่อยนี้</div>';
+ return `<tr class="clickable" ondragover="allowDragDrop(event)" ondragleave="clearDragState()" ondrop="dropActionToProject(event,'${safeId}','${safeTopic}')" onclick="openProjectActions('${safeId}','${safeTopic}')"><td><b>${esc(code)}</b><br><span class="muted">โปรเจคย่อย</span><br><span class="muted">${esc(p.id)}</span></td><td><span class="pill s-OnTrack">${esc(p.core)}</span><br><br><b>${esc(t.topic)}</b><br><span class="muted">${esc(detail)}</span>${dragHint}<div class="linkchips"><span class="pill s-OnTrack">${items.length} Actions</span><span class="pill s-Critical">Critical ${t.critical}</span><span class="pill s-Done">Done ${done}</span></div></td><td>${esc(owners)}</td><td>${badge(status)}</td><td>${priority(p.priority)}</td><td>${due?dueLink(due.a.due,p.id,due.i):'-'}</td><td>${progressBar(progress)}</td><td><b>${items.length}</b><div class="mini-actions"><button class="btn small success" onclick="event.stopPropagation(); openProjectActions('${safeId}','${safeTopic}')">Action Plan</button><button class="btn small" onclick="event.stopPropagation(); openProjectCalendar('${safeId}','${safeTopic}')">Calendar</button><button class="btn small ghost-primary" onclick="event.stopPropagation(); addActionToProject('${safeId}','${safeTopic}')">+ Action</button></div></td></tr>`;
+}
+
+function renderProjects(){
+ const tabs=document.getElementById('coreTabs');
+ tabs.innerHTML=['',...cores].map(c=>{let list=c?projects.filter(p=>p.core===c):projects; let acts=list.flatMap(p=>p.actions||[]); return `<button class="${currentCore===c?'active':''}" onclick="setCore('${c.replace(/'/g,"\\'")}')"><b>${c||'ทั้งหมด'}</b><small>${list.length} โปรเจค • ${acts.length} Actions • Critical ${acts.filter(a=>a.status==='Critical').length}</small></button>`}).join('');
+ const q=(document.getElementById('projSearch').value||'').toLowerCase(), st=document.getElementById('projStatus').value, own=document.getElementById('projOwner').value, core=document.getElementById('projCore').value||currentCore;
+ renderSubProjectPanel(core);
+ let html='';
+ if(core){
+   const coreProjects=projects.filter(p=>p.core===core);
+   const displayProjects = core==='Executive Coordination' ? coreProjects.filter(p=>p.id==='EXE-000').slice(0,1) : (core==='Strategic Tracking / Internal Control / ISO / RISK' ? coreProjects.filter(p=>p.id==='STR-000').slice(0,1) : (core==='Marketing Coordination' ? coreProjects.filter(p=>p.id==='MKT-MGT-000').slice(0,1) : coreProjects));
+   let virtualRows=[];
+   displayProjects.forEach(p=>{
+     let topics;
+     if(core==='Executive Coordination'){
+       topics = executiveSubTopics.map(topic=>{const items=(p.actions||[]).filter(a=>(a.topic||'ไม่ระบุหมวด')===topic); return {topic,critical:items.filter(a=>a.status==='Critical').length,total:items.length};});
+     }else if(core==='Strategic Tracking / Internal Control / ISO / RISK'){
+       topics = strategicSubTopics.map(topic=>{const items=(p.actions||[]).filter(a=>(a.topic||'ไม่ระบุหมวด')===topic); return {topic,critical:items.filter(a=>a.status==='Critical').length,total:items.length};});
+     }else if(core==='Marketing Coordination'){
+       topics = marketingSubTopics.map(topic=>{const items=(p.actions||[]).filter(a=>(a.topic||'ไม่ระบุหมวด')===topic); return {topic,critical:items.filter(a=>a.status==='Critical').length,total:items.length};});
+     }else{
+       topics = projectTopics(p);
+     }
+     topics.forEach((t,idx)=>{const items=(p.actions||[]).filter(a=>(a.topic||'ไม่ระบุหมวด')===t.topic); const status=topicStatus(items); const owners=topicOwners(items); const hay=(p.id+' '+p.name+' '+p.summary+' '+p.category+' '+t.topic+' '+items.map(a=>[a.action,a.detail,a.owner,a.nextAction,a.risk].join(' ')).join(' ')).toLowerCase(); if((!q||hay.includes(q))&&(!st||status===st)&&(!own||owners.includes(own))) virtualRows.push({p,t,idx});})
+   });
+   const customRows=coreProjects.filter(p=>p.isCustomProject && (!q||JSON.stringify(p).toLowerCase().includes(q)) && (!st||p.status===st) && (!own||(p.owner||'').includes(own)));
+   const virtualHtml=virtualRows.map(x=>renderSubProjectTableRow(x.p,x.t,x.idx)).join('');
+   const customHtml=customRows.map(renderProjectRow).join('');
+   html=(virtualHtml+customHtml)||'<tr><td colspan="8"><div class="empty">ไม่พบโปรเจคย่อยตามตัวกรองที่เลือก</div></td></tr>';
+ }else{
+   let rows=projects.filter(p=>(!st||p.status===st)&&(!own||p.owner===own)&&(!q||JSON.stringify(p).toLowerCase().includes(q)));
+   html=rows.map(renderProjectRow).join('')||'<tr><td colspan="8"><div class="empty">ไม่พบโปรเจคตามตัวกรองที่เลือก</div></td></tr>';
+ }
+ document.getElementById('projectTable').innerHTML=`<thead><tr><th>รหัส</th><th>โปรเจคหลัก / ชื่อโปรเจค</th><th>Owner</th><th>Status</th><th>Priority</th><th>Due</th><th>Progress</th><th>Actions</th></tr></thead><tbody>${html}</tbody>`;
+}
+function setCore(c){currentCore=c;document.getElementById('projCore').value=c;renderProjects()}
+
+function safeJsonParse(s){try{return JSON.parse(s)}catch(e){return null}}
+function setDragPayload(event,payload){draggedPayload=payload; if(event&&event.dataTransfer){event.dataTransfer.effectAllowed='move'; event.dataTransfer.setData('text/plain',JSON.stringify(payload));} document.body.classList.add('is-dragging')}
+function getDragPayload(event){let raw=''; try{raw=event.dataTransfer.getData('text/plain')}catch(e){} return safeJsonParse(raw)||draggedPayload}
+function dragActionStart(event,pid,idx){event.stopPropagation(); setDragPayload(event,{type:'action',pid,idx}); event.currentTarget?.classList.add('dragging')}
+function dragProjectStart(event,pid){event.stopPropagation(); setDragPayload(event,{type:'project',pid}); event.currentTarget?.classList.add('dragging')}
+function allowDragDrop(event){event.preventDefault(); if(event.dataTransfer)event.dataTransfer.dropEffect='move'; event.currentTarget?.classList.add('drag-over')}
+function clearDragState(){document.querySelectorAll('.drag-over,.dragging').forEach(el=>el.classList.remove('drag-over','dragging')); document.body.classList.remove('is-dragging')}
+function dropStatusValue(key){if(key==='Waiting')return 'Waiting Info'; if(key==='Done')return 'Done'; return key}
+function findActionRef(pid,idx){const p=projects.find(x=>x.id===pid); if(!p||!p.actions||!p.actions[idx])return null; return {p,a:p.actions[idx],idx}}
+function dropActionToStatus(event,statusKey){event.preventDefault(); event.stopPropagation(); const data=getDragPayload(event); clearDragState(); if(!data||data.type!=='action')return; const ref=findActionRef(data.pid,Number(data.idx)); if(!ref)return; const st=dropStatusValue(statusKey); ref.a.status=st; ref.a.progress=getStatusProgress(st); ref.a.lastUpdate=ref.a.lastUpdate||'เปลี่ยนสถานะด้วย Drag & Drop'; ref.a.updates=ref.a.updates||[]; ref.a.updates.unshift({date:new Date().toLocaleDateString('th-TH'),note:'Drag & Drop เปลี่ยนสถานะเป็น '+st,progress:ref.a.progress,next:ref.a.nextAction||''}); recalcProject(ref.p); saveData(); renderAll(); showToast('ย้ายสถานะเป็น '+st+' แล้ว')}
+function dropActionToProject(event,targetPid,targetTopic=''){event.preventDefault(); event.stopPropagation(); const data=getDragPayload(event); clearDragState(); if(!data||data.type!=='action')return; const src=projects.find(x=>x.id===data.pid); const target=projects.find(x=>x.id===targetPid); if(!src||!target||!src.actions||!src.actions[data.idx])return; const action=src.actions.splice(Number(data.idx),1)[0]; if(targetTopic)action.topic=targetTopic; action.lastUpdate=action.lastUpdate||'ย้ายงานด้วย Drag & Drop'; action.updates=action.updates||[]; action.updates.unshift({date:new Date().toLocaleDateString('th-TH'),note:'Drag & Drop ย้ายเข้า '+target.name+(targetTopic?' / '+targetTopic:''),progress:action.progress||0,next:action.nextAction||''}); target.actions=target.actions||[]; target.actions.push(action); recalcProject(src); recalcProject(target); saveData(); renderAll(); if(document.getElementById('drawer')?.classList.contains('open')){openProject(target.id); if(targetTopic){renderDrawerActions(target,targetTopic); showTab('actions')}} showToast('ย้าย Action เรียบร้อย')}
+function dropProjectToCore(event,core){event.preventDefault(); event.stopPropagation(); const data=getDragPayload(event); clearDragState(); if(!data||data.type!=='project')return; const p=projects.find(x=>x.id===data.pid); if(!p)return; if(['EXE-000','STR-000','MKT-MGT-000'].includes(p.id)){showToast('โปรเจคหลักไม่ควรถูกย้ายหมวด');return} p.core=core; p.lastMoved=new Date().toISOString(); saveData(); currentCore=core; const el=document.getElementById('projCore'); if(el)el.value=core; renderAll(); showView('projects'); showToast('ย้ายโปรเจคไป '+core+' แล้ว')}
+function showToast(msg){let t=document.getElementById('toast'); if(!t){t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t)} t.textContent=msg; t.classList.add('show'); clearTimeout(window.__toastTimer); window.__toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+function deleteProject(pid){const p=projects.find(x=>x.id===pid); if(!p)return; const msg=`ต้องการลบโปรเจค "${p.name}" และ Action ทั้งหมด ${(p.actions||[]).length} รายการใช่หรือไม่?`; if(!confirm(msg))return; if(['EXE-000','STR-000','MKT-MGT-000'].includes(pid)&&!confirm('นี่คือโปรเจคหลัก หากลบจะกระทบหมวดหลัก ยืนยันอีกครั้งหรือไม่?'))return; projects=projects.filter(x=>x.id!==pid); saveData(); closeDrawer(); renderAll(); showToast('ลบโปรเจคแล้ว')}
+function editProject(pid){const p=projects.find(x=>x.id===pid); if(!p)return; editingProjectId=pid; document.getElementById('projectModalTitle').textContent='ปรับแต่ง Project'; document.getElementById('projectModalDesc').textContent='แก้ไขชื่อ Owner Status Priority Due Date และรายละเอียดโปรเจค'; document.getElementById('projectModalSaveBtn').textContent='บันทึกการปรับแต่ง'; document.getElementById('newCore').value=p.core||cores[0]; document.getElementById('newId').value=p.id||''; document.getElementById('newName').value=p.name||''; document.getElementById('newOwner').value=p.owner||''; document.getElementById('newStatus').value=p.status||'Planning'; document.getElementById('newPriority').value=p.priority||'P2'; document.getElementById('newDue').value=toISODate(p.due); document.getElementById('newCategory').value=p.category||''; document.getElementById('newSummary').value=p.summary||''; document.getElementById('newFirstAction').value=''; document.getElementById('newFirstActionOwner').value=''; document.getElementById('newFirstActionDue').value=''; syncNewProjectProgressHint(); document.getElementById('projectModal').classList.add('show')}
+function resetProjectModalMode(){editingProjectId=null; const title=document.getElementById('projectModalTitle'); if(title)title.textContent='+ Project / โปรเจคย่อยใหม่'; const desc=document.getElementById('projectModalDesc'); if(desc)desc.textContent='เพิ่มโปรเจคใหม่เข้า Project Tracker และสร้าง Action แรกให้พร้อมใช้งาน'; const btn=document.getElementById('projectModalSaveBtn'); if(btn)btn.textContent='บันทึกและเปิด Project Tracker'}
+
+function renderActionsView(){
+ const q=(document.getElementById('actionSearch').value||'').toLowerCase(), core=document.getElementById('actionCore').value, st=document.getElementById('actionStatus').value;
+ let rows=allActions().filter(x=>(!core||x.p.core===core)&&(!st||x.a.status===st)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+ document.getElementById('actionTable').innerHTML=`<thead><tr><th>โปรเจค</th><th>Topic / Action</th><th>Owner</th><th>Due</th><th>Status</th><th>Progress</th><th>Last Update</th><th>Next Action</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr draggable="true" ondragstart="dragActionStart(event,'${x.p.id}',${x.i})" ondragend="clearDragState()"><td><span class="drag-handle" title="ลากไปวางใน Project / Kanban">☰</span><b>${esc(x.p.name)}</b><br><span class="muted">${esc(x.p.core)}</span></td><td><span class="muted">${esc(x.a.topic)}</span><br><span class="actionlink" onclick="openAction('${x.p.id}',${x.i})">${esc(x.a.action||'(ยังไม่ระบุ Action)')}</span></td><td>${esc(x.a.owner)}</td><td>${dueLink(x.a.due,x.p.id,x.i)}</td><td>${badge(x.a.status)}</td><td>${progressBar(x.a.progress)}</td><td>${esc(x.a.lastUpdate||'-')}</td><td>${esc(x.a.nextAction||'-')}</td><td><div class="mini-actions"><button class="btn small success" onclick="quickUpdate('${x.p.id}',${x.i})">+ Update</button><button class="btn small ghost-danger" onclick="deleteActionDirect('${x.p.id}',${x.i})">ลบ</button></div></td></tr>`).join('')||'<tr><td colspan="9"><div class="empty">ไม่พบ Action ตามตัวกรอง</div></td></tr>'}</tbody>`
+}
+function renderKanban(){
+ const q=(document.getElementById('kanbanSearch')?.value||'').toLowerCase();
+ const core=document.getElementById('kanbanCore')?.value||'';
+ const owner=document.getElementById('kanbanOwner')?.value||'';
+ const risk=document.getElementById('kanbanRisk')?.value||'';
+ const overdueOnly=document.getElementById('kanbanBoard')?.dataset.overdue==='1';
+ const cols=[
+   {key:'Planning',label:'Planning'},
+   {key:'On Track',label:'On Track'},
+   {key:'Critical',label:'Critical'},
+   {key:'Waiting',label:'Waiting'},
+   {key:'Done',label:'Done / Closed'}
+ ];
+ const base=allActions().filter(x=>(!core||x.p.core===core)&&(!owner||x.a.owner===owner||x.p.owner===owner)&&(!risk||(x.a.riskLevel||'สูง')===risk)&&(!overdueOnly||isOverdue(x.a.due))&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+ document.getElementById('kanbanBoard').innerHTML=cols.map(col=>{
+   let rows=base.filter(x=>col.key==='Done'?['Done','Closed'].includes(x.a.status):col.key==='Waiting'?(x.a.status||'').includes('Waiting'):x.a.status===col.key);
+   return `<div class="col" ondragover="allowDragDrop(event)" ondragleave="clearDragState()" ondrop="dropActionToStatus(event,'${col.key}')"><b>${col.label}</b><br><span class="muted">${rows.length} งาน • ลากการ์ดมาวางเพื่อเปลี่ยนสถานะ</span><br><br>${rows.map(x=>`<div class="task-card" draggable="true" ondragstart="dragActionStart(event,'${x.p.id}',${x.i})" ondragend="clearDragState()" onclick="openAction('${x.p.id}',${x.i})"><div>${badge(x.a.status)} ${isOverdue(x.a.due)&&!['Done','Closed'].includes(x.a.status)?'<span class="pill s-Critical">เลยกำหนด</span>':''}</div><b>${esc(x.a.topic||'ไม่ระบุ Topic')}</b><p>${esc(x.a.action||'-')}</p><p><b>Project:</b> ${esc(x.p.name)}</p><p><b>Owner:</b> ${esc(x.a.owner||'-')} • <b>Due:</b> ${dueLink(x.a.due,x.p.id,x.i)}</p><p><b>Next:</b> ${esc(x.a.nextAction||'-')}</p>${progressBar(x.a.progress)}</div>`).join('')||'<p class="muted">ไม่มีงาน</p>'}</div>`
+ }).join('')
+}
+function setKanbanOverdue(){const b=document.getElementById('kanbanBoard'); b.dataset.overdue=b.dataset.overdue==='1'?'0':'1'; renderKanban()}
+function clearKanbanFilters(){['kanbanSearch','kanbanCore','kanbanOwner','kanbanRisk'].forEach(id=>{const el=document.getElementById(id); if(el)el.value=''}); const b=document.getElementById('kanbanBoard'); if(b)b.dataset.overdue='0'; renderKanban()}
+function renderReport(){
+ const acts=allActions();
+ const critical=acts.filter(x=>x.a.status==='Critical');
+ const waiting=acts.filter(x=>(x.a.status||'').includes('Waiting'));
+ const overdue=acts.filter(x=>isOverdue(x.a.due)&&!['Done','Closed'].includes(x.a.status));
+ const due7=acts.filter(x=>{const k=dateKey(x.a.due); if(!k||['Done','Closed'].includes(x.a.status))return false; const d=new Date(k+'T00:00:00'); const now=new Date(new Date().toDateString()); const diff=(d-now)/(1000*60*60*24); return diff>=0&&diff<=7});
+ const noOwner=acts.filter(x=>!x.a.owner);
+ const noDue=acts.filter(x=>!dateKey(x.a.due));
+ const lead=acts.filter(x=>JSON.stringify(x).toLowerCase().includes('lead')||JSON.stringify(x).toLowerCase().includes('opportunity')||JSON.stringify(x).toLowerCase().includes('demo'));
+ const cards=[
+   ['Critical Issues',critical.length,'งานเสี่ยงสูงที่ต้องเร่งแก้',()=>filterActionStatus('Critical')],
+   ['Waiting Decision',waiting.length,'งานรอข้อมูล/อนุมัติ/ตัดสินใจ',()=>filterWaiting()],
+   ['Overdue Actions',overdue.length,'งานเลยกำหนดที่ยังไม่ปิด',()=>showOverdueActions()],
+   ['Due in 7 Days',due7.length,'งานที่ต้องตามในสัปดาห์นี้',()=>showDue7Actions()],
+   ['No Owner',noOwner.length,'งานเสี่ยงหลุดเพราะยังไม่มีเจ้าภาพ',()=>showNoOwnerActions()],
+   ['No Due Date',noDue.length,'งานที่ยังไม่มีกำหนดติดตาม',()=>showNoDueActions()],
+   ['Lead / Opportunity',lead.length,'โอกาสขาย / Demo / Project',()=>filterActionKeyword('lead')],
+   ['Projects',projects.length,'จำนวนโปรเจคย่อยใน 3 หมวดหลัก',()=>showView('projects')]
+ ];
+ document.getElementById('reportKpis').innerHTML=cards.map((c,i)=>`<div class="card kpi" onclick="reportCardClick(${i})"><div class="label">${c[0]}</div><div class="num">${c[1]}</div><div class="hint">${c[2]}</div></div>`).join('');
+ window._reportCardActions=cards.map(c=>c[3]);
+ document.getElementById('execSummary').innerHTML=`<p>ระบบถูกจัดใหม่เป็น <b>3 หมวดหลัก</b>: Executive Coordination, Strategic Tracking / Internal Control / ISO / RISK และ Marketing Coordination</p><p>ขณะนี้มี <b>${projects.length}</b> โปรเจคย่อย และ <b>${acts.length}</b> Action ที่ติดตามอยู่ โดยมีงาน Critical <b>${critical.length}</b> รายการ, งานเลยกำหนด <b>${overdue.length}</b> รายการ และงานที่ต้องตามใน 7 วัน <b>${due7.length}</b> รายการ</p><p><b>ประเด็นที่ควรใช้ตัดสินใจทันที:</b> งาน Critical/Overdue, งาน Waiting Approval/Info, งานที่ไม่มี Owner หรือ Due Date และงาน Marketing ที่เกี่ยวกับ Lead / Demo / Opportunity</p>`;
+ document.getElementById('decisions').innerHTML=[
+   ['P0','เร่งเคลียร์ Critical / Overdue','เปิด War Room หรือนัด Follow-up ภายใน 24 ชม.'],
+   ['P1','บังคับทุก Action ต้องมี Owner + Due Date','แก้งาน No Owner / No Due Date ให้ครบก่อนประชุมครั้งถัดไป'],
+   ['P1','ใช้ Lead / Opportunity เป็นตัวชี้วัด Marketing','ทุก Event ต้องมี Lead, Demo, Opportunity และ AAR'],
+   ['P1','ติดตาม STA / Partner รายเดือน','กำหนด Agenda, Owner, Next Action และ Evidence'],
+   ['P2','ทำ Dashboard / AI จากข้อมูลจริง','ข้อมูลต้นทางต้องครบก่อนจึงค่อยทำ Automation']
+ ].map(r=>`<div class="notice"><b>${r[0]}: ${r[1]}</b><br><span class="muted">Action: ${r[2]}</span></div>`).join('');
+ const riskRows=[...critical,...overdue.filter(x=>!critical.includes(x)),...waiting.filter(x=>!critical.includes(x))].slice(0,12);
+ document.getElementById('decisionTable').innerHTML=riskRows.length?`<table class="decision-table"><thead><tr><th>Priority</th><th>ประเด็น / Impact</th><th>Owner</th><th>Deadline</th><th>Recommendation</th></tr></thead><tbody>${riskRows.map(x=>`<tr class="clickable" onclick="openAction('${x.p.id}',${x.i})"><td>${x.a.status==='Critical'?'<span class="pill s-Critical">P0</span>':'<span class="pill s-WaitingApproval">P1</span>'}</td><td><b>${esc(x.a.topic||'-')}</b><br><span class="muted">${esc(x.a.risk||x.a.detail||'-')}</span><br><span class="muted">Project: ${esc(x.p.name)}</span></td><td>${esc(x.a.owner||'-')}</td><td>${dueLink(x.a.due,x.p.id,x.i)}</td><td>${esc(x.a.nextAction||'กำหนด Next Action')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีประเด็นเร่งด่วน</div>';
+ const focus=[...overdue,...due7].slice(0,10);
+ document.getElementById('dueFocus').innerHTML=focus.length?focus.map(x=>`<div class="due-card" onclick="openAction('${x.p.id}',${x.i})"><div>${isOverdue(x.a.due)?'<span class="pill s-Critical">Overdue</span>':'<span class="pill s-OnTrack">Due Soon</span>'} ${badge(x.a.status)}</div><h3 style="margin:10px 0 6px;font-size:16px">${esc(x.a.topic||'-')}</h3><p class="muted" style="margin:0">${esc(x.a.action||'-')}</p><p><b>Due:</b> ${dueLink(x.a.due,x.p.id,x.i)} • <b>Owner:</b> ${esc(x.a.owner||'-')}</p></div>`).join(''):'<div class="empty">ไม่มีงาน Overdue หรือ Due ภายใน 7 วัน</div>';
+}
+function reportCardClick(i){if(window._reportCardActions&&window._reportCardActions[i]) window._reportCardActions[i]()}
+function filterActionStatus(st){showView('actionsView'); document.getElementById('actionStatus').value=st; renderActionsView()}
+function filterWaiting(){showView('actionsView'); document.getElementById('actionStatus').value=''; document.getElementById('actionSearch').value='Waiting'; renderActionsView()}
+function filterActionKeyword(k){showView('actionsView'); document.getElementById('actionSearch').value=k; document.getElementById('actionStatus').value=''; renderActionsView()}
+function showOverdueActions(){showView('calendar'); const overdue=allActions().find(x=>isOverdue(x.a.due)&&!['Done','Closed'].includes(x.a.status)); if(overdue&&dateKey(overdue.a.due)){openCalendarDate(dateKey(overdue.a.due),overdue.p.id,overdue.i)}}
+function showDue7Actions(){showView('calendar'); const hit=allActions().find(x=>{const k=dateKey(x.a.due); if(!k||['Done','Closed'].includes(x.a.status))return false; const d=new Date(k+'T00:00:00'), now=new Date(new Date().toDateString()); const diff=(d-now)/(1000*60*60*24); return diff>=0&&diff<=7}); if(hit&&dateKey(hit.a.due)){openCalendarDate(dateKey(hit.a.due),hit.p.id,hit.i)}}
+function showNoOwnerActions(){showView('actionsView'); document.getElementById('actionSearch').value=''; document.getElementById('actionStatus').value=''; renderActionsView()}
+function showNoDueActions(){showView('actionsView'); document.getElementById('actionSearch').value=''; document.getElementById('actionStatus').value=''; renderActionsView()}
+function openProject(id){currentDrawerTopic=''; currentProjectId=id; const p=projects.find(x=>x.id===id); if(!p)return; document.getElementById('overlay').classList.add('show'); document.getElementById('drawer').classList.add('open'); document.getElementById('dId').textContent=`${p.id} • ${p.core}`; document.getElementById('dName').textContent=p.name; document.getElementById('dSummary').textContent=p.summary; let s=projectStats(p); document.getElementById('dMeta').innerHTML=`<div class="grid kpis" style="grid-template-columns:repeat(4,1fr)"><div class="card"><div class="label">Owner</div><b>${esc(p.owner)}</b></div><div class="card"><div class="label">Status</div>${badge(p.status)}</div><div class="card"><div class="label">Critical</div><b>${s.critical}</b></div><div class="card"><div class="label">Progress</div>${progressBar(p.progress)}</div></div><div class="mini-actions" style="margin:12px 0"><button class="btn ghost-primary" onclick="editProject('${p.id}')">ปรับแต่ง Project</button><button class="btn ghost-danger" onclick="deleteProject('${p.id}')">ลบ Project</button><span class="muted" style="align-self:center">ลาก Action จาก Action Plan/Task Board มาวางใน Project หรือ Topic ได้</span></div>`; renderDrawerTabs(p); showTab('big')}
+function nextProjectId(core){
+ const pre=corePrefix(core); let max=0;
+ projects.forEach(p=>{const m=String(p.id||'').match(new RegExp('^'+pre+'-(\\d+)$')); if(m)max=Math.max(max,Number(m[1]));});
+ return `${pre}-${String(max+1).padStart(3,'0')}`;
+}
+function syncNewProjectProgressHint(){
+ const st=val('newStatus')||'Planning'; const el=document.getElementById('newProgressHint');
+ if(el)el.textContent=`Progress เริ่มต้น ${getStatusProgress(st)}%`;
+}
+function openProjectForm(){
+ resetProjectModalMode();
+ const modal=document.getElementById('projectModal'); if(!modal)return;
+ const core=currentCore||document.getElementById('projCore')?.value||'Executive Coordination';
+ const ids=['newName','newOwner','newDue','newCategory','newSummary','newFirstAction','newFirstActionOwner','newFirstActionDue'];
+ ids.forEach(id=>{const el=document.getElementById(id); if(el)el.value='';});
+ const coreEl=document.getElementById('newCore'); if(coreEl){coreEl.value=core; if(!coreEl.value)coreEl.value='Executive Coordination';}
+ const idEl=document.getElementById('newId'); if(idEl)idEl.value=nextProjectId(coreEl?.value||core);
+ const statusEl=document.getElementById('newStatus'); if(statusEl)statusEl.value='Planning';
+ const priEl=document.getElementById('newPriority'); if(priEl)priEl.value='P2';
+ const catEl=document.getElementById('newCategory'); if(catEl)catEl.value='โปรเจคใหม่';
+ const first=document.getElementById('newFirstAction'); if(first)first.value='กำหนดแผนงาน Owner Due Date และรายการติดตามของโปรเจคนี้';
+ syncNewProjectProgressHint();
+ modal.classList.add('show');
+ setTimeout(()=>document.getElementById('newName')?.focus(),50);
+}
+function closeProjectForm(){document.getElementById('projectModal')?.classList.remove('show'); resetProjectModalMode()}
+function saveNewProject(){
+ const core=val('newCore')||currentCore||'Executive Coordination';
+ const name=(val('newName')||'').trim();
+ if(!name){alert('กรุณากรอกชื่อโปรเจคก่อนบันทึก');document.getElementById('newName')?.focus();return}
+ const status=val('newStatus')||'Planning';
+ const owner=val('newOwner')||'';
+ if(editingProjectId){
+   const p=projects.find(x=>x.id===editingProjectId);
+   if(!p){editingProjectId=null; return saveNewProject()}
+   const newId=(val('newId')||p.id).trim();
+   if(newId!==p.id && projects.some(x=>x.id===newId)){alert('รหัสโปรเจคนี้มีอยู่แล้ว กรุณาเปลี่ยนรหัส');return}
+   p.id=newId; p.core=core; p.category=val('newCategory')||'โปรเจค'; p.name=name; p.summary=val('newSummary')||''; p.owner=owner; p.status=status; p.priority=val('newPriority')||'P2'; p.due=val('newDue'); p.progress=getStatusProgress(status); recalcProject(p); saveData(); editingProjectId=null; closeProjectForm(); currentCore=core; const pc=document.getElementById('projCore'); if(pc)pc.value=core; renderAll(); showView('projects'); showToast('บันทึกการปรับแต่ง Project แล้ว'); return;
+ }
+ let id=(val('newId')||'').trim()||nextProjectId(core);
+ if(projects.some(p=>p.id===id)){id=nextProjectId(core)}
+ const project={
+   id,core,category:val('newCategory')||'โปรเจคใหม่',name,
+   summary:val('newSummary')||'โปรเจคที่เพิ่มใหม่จากหน้าระบบ',
+   owner,status,priority:val('newPriority')||'P2',due:val('newDue'),
+   progress:getStatusProgress(status),isCustomProject:true,actions:[]
+ };
+ const firstAction=(val('newFirstAction')||'').trim();
+ if(firstAction){
+   project.actions.push({id:uid(),topic:name,action:firstAction,detail:project.summary,risk:'',owner:val('newFirstActionOwner')||owner,due:val('newFirstActionDue')||val('newDue'),status,progress:getStatusProgress(status),lastUpdate:'สร้างโปรเจคใหม่',nextAction:'กำหนดรายละเอียด Action Plan ต่อ',evidence:'',updates:[]});
+ }
+ projects.push(project); saveData(); closeProjectForm();
+ currentCore=core; const pc=document.getElementById('projCore'); if(pc)pc.value=core;
+ renderAll(); showView('projects'); renderProjects(); showToast('เพิ่ม Project ใหม่แล้ว');
+ setTimeout(()=>{const el=document.getElementById('projectTable'); if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},50);
+}
+function exportCSV(){let rows=[['Project ID','Core Project','Project Name','Topic','Action','Owner','Due Date','Status','Progress','Last Update','Next Action','Evidence']]; allActions().forEach(x=>rows.push([x.p.id,x.p.core,x.p.name,x.a.topic,x.a.action,x.a.owner,x.a.due,x.a.status,x.a.progress,x.a.lastUpdate,x.a.nextAction,x.a.evidence])); let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='upright_project_action_plan.csv'; a.click()}
+function importFile(e){const file=e.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{let text=reader.result; let lines=String(text).split(/\r?\n/).filter(Boolean); if(lines.length<2){alert('รองรับ CSV เป็นหลักในเวอร์ชันนี้ หากเป็น Excel ให้ Save As เป็น CSV แล้ว Import');return} let data=lines.slice(1).map(l=>parseCSV(l)); data.forEach(r=>{let [pid,core,pname,topic,action,owner,due,status,progress,lastUpdate,nextAction,evidence]=r; let p=projects.find(x=>x.id===pid); if(!p){p={id:pid||('IMP-'+uid()),core:core||cores[0],name:pname||pid,summary:'Imported project',owner,category:'Imported',status:status||'Planning',priority:'กลาง',due,progress:0,actions:[]}; projects.push(p)} p.actions.push({id:uid(),topic,action,owner,due,status:status||'Planning',progress:Number(progress||0),lastUpdate,nextAction,evidence,updates:[]})}); saveData(); renderAll(); alert('Import สำเร็จ')}; reader.readAsText(file,'utf-8')}
+function parseCSV(line){let out=[], cur='', q=false; for(let i=0;i<line.length;i++){let ch=line[i]; if(ch==='"'&&line[i+1]==='"'){cur+='"';i++} else if(ch==='"'){q=!q} else if(ch===','&&!q){out.push(cur);cur=''} else cur+=ch} out.push(cur); return out}
+
+let calendarCursor=new Date();
+let selectedCalDate='';
+let calendarStatusQuick='';
+function dateKey(d){if(!d)return''; if(/^\d{4}-\d{2}-\d{2}$/.test(d))return d; let m=String(d).match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/); if(m){let y=Number(m[3]); if(y>2400)y-=543; return String(y).padStart(4,'0')+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0')} return ''}
+function isOverdue(d){const k=dateKey(d); if(!k)return false; const due=new Date(k+'T00:00:00'); const today=new Date(new Date().toDateString()); return due<today}
+function thaiDateLabel(key){if(!key)return'-'; const [y,m,d]=key.split('-').map(Number); if(!y)return key; return String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+(y+543)}
+function dueLink(d,pid,idx){const k=dateKey(d); if(!k)return esc(d||'-'); const safePid=String(pid).replace(/'/g,"\\'"); return `<a class="due-link" onclick="event.stopPropagation(); openCalendarDate('${k}','${safePid}',${idx})">${thaiDateLabel(k)}</a>`}
+function calendarItems(){let items=[]; projects.forEach(p=>{const pk=dateKey(p.due); if(pk)items.push({type:'project',key:pk,p,a:null,i:-1,title:p.name,status:p.status,core:p.core,owner:p.owner}); (p.actions||[]).forEach((a,i)=>{const ak=dateKey(a.due); if(ak)items.push({type:'action',key:ak,p,a,i,title:a.action||a.topic,status:a.status,core:p.core,owner:a.owner})})}); return items}
+function renderCalendar(){
+ const grid=document.getElementById('calendarGrid'); if(!grid)return;
+ const core=document.getElementById('calCore')?.value||'';
+ const selectStatus=document.getElementById('calStatus')?.value||'';
+ const st=calendarStatusQuick||selectStatus;
+ const y=calendarCursor.getFullYear(), m=calendarCursor.getMonth();
+ const first=new Date(y,m,1), start=new Date(y,m,1-first.getDay());
+ const monthNames=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+ document.getElementById('calendarTitle').textContent=monthNames[m]+' '+(y+543);
+ const matchStatus=x=>!st || (st==='Done/Closed'?['Done','Closed'].includes(x.status):x.status===st);
+ const all=calendarItems().filter(x=>(!core||x.core===core)&&matchStatus(x));
+ document.querySelectorAll('.calendar-legend .filter-pill').forEach(b=>b.classList.toggle('active', b.textContent.trim()===st || (!st&&b.textContent.includes('แสดงทั้งหมด'))));
+ const todayKey=new Date().toISOString().slice(0,10); const days=['อา','จ','อ','พ','พฤ','ศ','ส'];
+ let html=days.map(d=>`<div class="cal-dayname">${d}</div>`).join('');
+ for(let n=0;n<42;n++){
+   let d=new Date(start); d.setDate(start.getDate()+n); const key=d.toISOString().slice(0,10); const inMonth=d.getMonth()===m; const items=all.filter(x=>x.key===key);
+   html+=`<div class="cal-cell ${inMonth?'':'muted-day'} ${key===todayKey?'today':''}" onclick="selectCalendarDate('${key}')"><div class="cal-num">${d.getDate()}</div>${items.slice(0,3).map(x=>`<button class="cal-item ${x.status==='Critical'?'critical':['Done','Closed'].includes(x.status)?'done':''}" onclick="event.stopPropagation(); ${x.type==='action'?`openAction('${x.p.id}',${x.i})`:`openProject('${x.p.id}')`}">${esc(x.title).slice(0,42)}</button>`).join('')}${items.length>3?`<div class="muted" style="font-size:11px">+${items.length-3} รายการ</div>`:''}</div>`
+ }
+ grid.innerHTML=html; renderCalendarList(selectedCalDate||todayKey)
+}
+function setCalendarStatusFilter(st){calendarStatusQuick=st||''; const sel=document.getElementById('calStatus'); if(sel) sel.value=(st&&st!=='Done/Closed')?st:''; renderCalendar()}
+function renderCalendarList(key){const box=document.getElementById('selectedDateBox'), list=document.getElementById('calendarList'); if(!box||!list)return; selectedCalDate=key; const core=document.getElementById('calCore')?.value||''; const st=calendarStatusQuick||(document.getElementById('calStatus')?.value||''); const matchStatus=x=>!st || (st==='Done/Closed'?['Done','Closed'].includes(x.status):x.status===st); const rows=calendarItems().filter(x=>x.key===key&&(!core||x.core===core)&&matchStatus(x)); box.innerHTML=`<b>Due Date: ${thaiDateLabel(key)}</b><br><span class="muted">พบ ${rows.length} รายการที่ครบกำหนดในวันนี้</span>`; list.innerHTML=rows.length?rows.map(x=>`<div class="due-card" onclick="${x.type==='action'?`openAction('${x.p.id}',${x.i})`:`openProject('${x.p.id}')`}"><div>${badge(x.status)} <span class="pill s-empty">${x.type==='action'?'Action':'Project'}</span></div><h3 style="margin:10px 0 6px;font-size:16px">${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.p.name)} • ${esc(x.core)} • Owner: ${esc(x.owner||'-')}</p>${x.a?`<p style="margin:8px 0 0"><b>Next:</b> ${esc(x.a.nextAction||'-')}</p>`:''}</div>`).join(''):'<div class="empty">ไม่มี Action หรือ Project ครบกำหนดในวันนี้</div>'}
+function selectCalendarDate(key){selectedCalDate=key; renderCalendarList(key)}
+function openCalendarDate(key,pid,idx){selectedCalDate=key; calendarCursor=new Date(key+'T00:00:00'); showView('calendar'); setTimeout(()=>{renderCalendar(); renderCalendarList(key)},0)}
+function shiftCalendar(delta){calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+delta,1); renderCalendar()}
+function goCalendarToday(){calendarCursor=new Date(); selectedCalDate=new Date().toISOString().slice(0,10); renderCalendar()}
+
+
+const mktFlowData = {
+ planning:{label:'SOP-MKT-001 วางแผนการตลาด',doc:'SOP-MKT-001',project:'MKT-FLOW-000',steps:[
+  ['ฝ่ายบริหารกำหนดแผนธุรกิจประจำปี','ใช้เป็นกรอบทิศทางการตลาดประจำปี','ฝ่ายบริหาร','แผนธุรกิจประจำปี','Control'],
+  ['ผู้จัดการฝ่ายการตลาดนำแผนธุรกิจเข้าประชุมทีม','ประชุมร่วมกับ Sales / Product / Marketing เพื่อกำหนดแผน','ผู้จัดการฝ่ายการตลาด','Agenda / Working Note','Execute'],
+  ['ทีมทำงานกำหนดกลยุทธ์ เป้าหมาย Activity Budget KPI','กำหนดรายละเอียดแผนการตลาดและตัวชี้วัด','Sales / Product / Marketing Co','ชุดเอกสารแผนการตลาด','Execute'],
+  ['จัดทำสรุปรายงานประชุมและแผนการตลาดประจำปี','รวบรวมแผนเพื่อเสนอผู้จัดการฝ่ายการตลาดตรวจสอบ','Marketing Co','รายงานสรุปประชุม','Evidence'],
+  ['ผู้จัดการฝ่ายการตลาดตรวจสอบแผน','เห็นด้วยส่งฝ่ายบริหาร / ไม่เห็นด้วยให้แก้ไข','ผู้จัดการฝ่ายการตลาด','แผนฉบับตรวจสอบ','Control'],
+  ['ฝ่ายบริหารอนุมัติแผนการตลาด','อนุมัติแล้วดำเนินการตามแผนและงบประมาณ','ฝ่ายบริหาร','อนุมัติแผน','Control'],
+  ['ดำเนินงานตามแผนและรายงานผลเทียบแผน','สรุปผลเพื่อให้ฝ่ายบริหารทบทวนและปรับนโยบาย','ผู้จัดการฝ่ายการตลาด','Monthly MKT Report','Execute']]
+ },
+ booth:{label:'SOP-MKT-002 Booth / Contest / Workshop',doc:'SOP-MKT-002',project:'MKT-BOOTH-000',steps:[
+  ['ประชุมและจัดทำตารางงานทางการตลาดประจำปี','กำหนด Event/Booth/Contest/Workshop และผู้รับผิดชอบ','Sales / Product','ตารางงานทางการตลาดประจำปี','Control'],
+  ['ฝ่ายบริหารอนุมัติตารางงาน','ไม่อนุมัติให้ทบทวนและแก้ไข','ฝ่ายบริหาร','อนุมัติตารางงาน','Control'],
+  ['Product ประสาน Outsource กำหนดรูปแบบและค่าใช้จ่าย','จัดทำแบบแผนวิธีดำเนินงานและงบประมาณ','Product / Outsource','ชุดเอกสารค่าใช้จ่ายและแบบแผน','Execute'],
+  ['ฝ่ายบริหารอนุมัติรูปแบบงานและค่าใช้จ่าย','ตรวจเทียบงบประมาณก่อนอนุมัติ','ฝ่ายบริหาร','Approval / ERP','Control'],
+  ['จัดเตรียม Consign List และของร่วมกิจกรรม','รวมสินค้า Demo, Gimmick, Premium และเอกสารหน้างาน','Product / MKT Co','Consign List','Evidence'],
+  ['คลังสินค้าเปิด PR และจัดของขึ้นรถ','ขอจัดจ้างรถส่งของและจัดส่งไปพื้นที่หน้างาน','คลังสินค้า','PR / Delivery Evidence','Execute'],
+  ['จัดซื้อเปิด PO','ออก PO จัดจ้างรถส่งของ/บริการที่เกี่ยวข้อง','จัดซื้อ','PO','Evidence'],
+  ['หน้างานตรวจรับของ จัดบูธ และดำเนินงานตามรูปแบบ','Sales/Product ตรวจของและดำเนินกิจกรรม','Sales / Product','ภาพถ่าย / Checklist','Execute'],
+  ['จัดทำ Report หลังงานและสรุปค่าใช้จ่าย','ระบุวัตถุประสงค์ ผลลัพธ์ ภาพถ่าย Lead และค่าใช้จ่าย','Sales / Product / MKT Co','Post Event Report','Evidence'],
+  ['ฝ่ายบริหารอนุมัติรายงานหลังงาน','ไม่อนุมัติให้ทบทวนแก้ไข','ฝ่ายบริหาร','อนุมัติ Report','Control'],
+  ['Marketing Co รับเอกสารและบัญชีดำเนินการชำระเงิน','ตรวจเอกสารครบก่อนปิดงบ','MKT Co / บัญชี','Slip / Payment Evidence','Evidence']]
+ },
+ seminar:{label:'SOP-MKT-003 Seminar',doc:'SOP-MKT-003',project:'MKT-SEMINAR-000',steps:[
+  ['ประชุมและจัดทำตารางงานสัมมนา/แข่งขัน/บูธ','กำหนดผู้รับผิดชอบและเป้าหมายงาน','Sales / Product','ตารางงานทางการตลาดประจำปี','Control'],
+  ['ฝ่ายบริหารอนุมัติตารางงาน','ไม่อนุมัติให้ทบทวน','ฝ่ายบริหาร','Approval','Control'],
+  ['Product ประสาน Outsource ค่าใช้จ่ายและวิธีดำเนินงาน','รวมข้อมูลวิทยากร สถานที่ รูปแบบงาน และค่าใช้จ่าย','Product / Outsource','ชุดเอกสารค่าใช้จ่าย','Execute'],
+  ['ฝ่ายบริหารอนุมัติรูปแบบและค่าใช้จ่าย','ตรวจสอบก่อนเปิด PR/PO','ฝ่ายบริหาร','Approval / ERP','Control'],
+  ['Product จัด Consign List และของใช้กิจกรรม','เตรียม Demo, Gimmick, เอกสารงาน','Product','Consign List','Evidence'],
+  ['คลังสินค้า/MKT Co เปิด PR','คลังเปิด PR รถส่งของ / MKT Co เปิด PR วิทยากร','คลังสินค้า / MKT Co','PR','Execute'],
+  ['จัดซื้อเปิด PO','เปิด PO รถส่งของ/วิทยากร','จัดซื้อ','PO','Evidence'],
+  ['จัดสถานที่ ตรวจรับ และดำเนินงานสัมมนา','ตรวจของ จัดสถานที่ ดำเนินงานตามแผน','Sales / Product','หน้างาน Checklist','Execute'],
+  ['Outsource สรุปผลบน ERP และทำ Report','รวบรวม Consign Copy รายชื่อผู้เข้าร่วม ภาพถ่าย ค่าใช้จ่าย','Outsource / Sales / Product','Post Seminar Report','Evidence'],
+  ['ฝ่ายบริหารอนุมัติรายงานหลังงาน','ตรวจรับรองผลและค่าใช้จ่าย','ฝ่ายบริหาร','Approved Report','Control'],
+  ['MKT Co รับเอกสารและบัญชีเข้าสู่ชำระเงิน','รวบรวมข้อมูลยื่นสรรพากร/ชำระเงิน','MKT Co / บัญชี','Slip / Payment / Tax Support','Evidence']]
+ },
+ online:{label:'SOP-MKT-004 Online',doc:'SOP-MKT-004',project:'MKT-ONLINE-000',steps:[
+  ['ประชุมและจัดทำตารางงาน Online ประจำปี','Sales/Product/MK Co ร่วมกำหนดงานและผู้รับผิดชอบ','Sales / Product / MK Co','ตารางงาน Online','Control'],
+  ['ฝ่ายบริหารอนุมัติตารางงาน','ไม่อนุมัติให้ทบทวนแก้ไข','ฝ่ายบริหาร','Approval','Control'],
+  ['Product ประสาน Outsource ค่าใช้จ่ายและวิธีดำเนินงาน','กำหนดรูปแบบ Content/Ads/ช่องทาง','Product / Outsource','ชุดเอกสารค่าใช้จ่ายและแบบแผน','Execute'],
+  ['ฝ่ายบริหารอนุมัติรูปแบบและค่าใช้จ่าย','ตรวจสอบงบและวิธีดำเนินงาน','ฝ่ายบริหาร','Approval','Control'],
+  ['Product จัดเตรียมข้อมูลสินค้าและ Target Consumer','กำหนดกลุ่มเป้าหมายและข้อมูลสินค้า','Product','Product Data / Target Consumer','Evidence'],
+  ['MK Co เปิด PR ตาม SOP-PUR-005','เข้าสู่กระบวนการจัดซื้อทั่วไป','MK Co','PR','Execute'],
+  ['Outsource จัดทำข้อมูลตามรูปแบบที่กำหนด','ทำชิ้นงาน/Content/Ads Draft','Outsource','Draft Content','Execute'],
+  ['Product/MK Co/IT ตรวจสอบและอนุมัติรูปแบบงาน','ไม่อนุมัติส่งแก้ไข','Product / MK Co / IT','Approved Creative','Control'],
+  ['Outsource ยิง Ads โฆษณาสินค้า','ดำเนินการตามรูปแบบที่อนุมัติ','Outsource','Ads Result','Execute'],
+  ['Sales/Product/MK Co สรุปผลและวิเคราะห์เสนอต่อผู้บริหาร','วัดผล Reach, Lead, Inquiry, Cost, Conversion และข้อเสนอถัดไป','Sales / Product / MK Co','Online Performance Report','Evidence']]
+ }
+};
+let currentFlowKey='planning';
+let currentFlowFilter='';
+let selectedFlowStepKey='planning-0';
+const mktOrgDefault = [
+ {id:'exec',title:'ฝ่ายบริหาร',role:'Approve / Policy / Budget',x:235,y:25,type:'approve'},
+ {id:'mktmgr',title:'ผู้จัดการฝ่ายการตลาด',role:'Review Plan / Control / Report',x:235,y:135,type:'approve'},
+ {id:'mktco',title:'Marketing Co / มิว',role:'Coordinate / PR / Report / Evidence',x:235,y:250,type:'execute'},
+ {id:'sales',title:'ฝ่ายขาย',role:'Lead / Customer / หน้างาน / Follow-up',x:25,y:250,type:'execute'},
+ {id:'product',title:'ฝ่าย Product',role:'Product Data / Consign / Outsource',x:445,y:250,type:'execute'},
+ {id:'warehouse',title:'คลังสินค้า',role:'PR รถส่งของ / จัดของ / ส่งของ',x:25,y:410,type:'support'},
+ {id:'purchase',title:'จัดซื้อ',role:'PO / Vendor / Outsource',x:235,y:410,type:'support'},
+ {id:'account',title:'บัญชี',role:'Payment / Slip / Tax Support',x:445,y:410,type:'support'},
+ {id:'it',title:'IT',role:'ตรวจสอบ Online / ระบบ / Data',x:25,y:535,type:'support'},
+ {id:'outsource',title:'Outsource',role:'Booth / Content / Ads / Report',x:445,y:535,type:'support'}
+];
+const mktOrgLinks = [['exec','mktmgr'],['mktmgr','mktco'],['mktco','sales'],['mktco','product'],['sales','warehouse'],['product','purchase'],['purchase','account'],['product','outsource'],['mktco','it'],['it','outsource']];
+function ensureMktFlowData(){
+ // Flow SOP ใช้แสดงในหน้า MKT Flow / Org Chart เท่านั้น ไม่สร้างเป็น Action Plan ใน Project Tracker
+ const before=projects.length;
+ projects=projects.filter(p=>!String(p.id||'').startsWith('MKT-FLOW'));
+ if(projects.length!==before) saveData();
+}
+function setFlowFilter(type){currentFlowFilter=type||'';renderMktFlow()}
+function showMarketingProjects(){showView('projects');setCore('Marketing Coordination')}
+function scrollToMktEvidence(){showView('mktFlow');setTimeout(()=>document.getElementById('mktEvidenceCard')?.scrollIntoView({behavior:'smooth',block:'start'}),50)}
+function flowTypeBadge(type){return type==='Control'?'<span class="pill s-Critical">Control</span>':type==='Evidence'?'<span class="pill s-Done">Evidence</span>':'<span class="pill s-OnTrack">Execute</span>'}
+function renderMktFlow(){
+ if(!document.getElementById('mktFlow'))return;
+ const keys=Object.keys(mktFlowData); const flow=mktFlowData[currentFlowKey]||mktFlowData.planning;
+ const totalSteps=Object.values(mktFlowData).reduce((s,f)=>s+f.steps.length,0);
+ const controlCount=Object.values(mktFlowData).reduce((s,f)=>s+f.steps.filter(x=>x[4]==='Control').length,0);
+ const evidenceCount=Object.values(mktFlowData).reduce((s,f)=>s+f.steps.filter(x=>x[4]==='Evidence').length,0);
+ const owners=[...new Set(Object.values(mktFlowData).flatMap(f=>f.steps.map(st=>st[2])))];
+ const summary=document.getElementById('mktFlowSummary');
+ if(summary){summary.innerHTML=`<div class="flow-mini"><div class="label">SOP Flow</div><b>${keys.length}</b><div class="hint">Planning / Booth / Seminar / Online</div></div><div class="flow-mini"><div class="label">ขั้นตอนทั้งหมด</div><b>${totalSteps}</b><div class="hint">คลิกขั้นตอนเพื่อดูรายละเอียด</div></div><div class="flow-mini"><div class="label">Control Point</div><b>${controlCount}</b><div class="hint">ต้องอนุมัติ/ควบคุม</div></div><div class="flow-mini"><div class="label">Evidence Step</div><b>${evidenceCount}</b><div class="hint">ต้องมีหลักฐานก่อนปิดงาน</div></div>`}
+ const tabs=document.getElementById('flowTabs');
+ if(tabs){tabs.innerHTML=keys.map(k=>{const f=mktFlowData[k];const cc=f.steps.filter(x=>x[4]==='Control').length;return `<button class="${k===currentFlowKey?'active':''}" onclick="currentFlowKey='${k}';selectedFlowStepKey='${k}-0';renderMktFlow()"><b>${esc(f.doc)}</b><small>${esc(f.label.replace(f.doc,'').trim())} • ${f.steps.length} ขั้นตอน • Control ${cc}</small></button>`}).join('')}
+ ['All','Control','Evidence','Execute'].forEach(t=>{const id='flowFilter'+t;const el=document.getElementById(id);if(el)el.classList.toggle('active',(t==='All'&&!currentFlowFilter)||currentFlowFilter===t)});
+ const searchEl=document.getElementById('flowSearch');
+ const q=(searchEl?.value||'').toLowerCase().trim();
+ let rows=flow.steps.map((st,idx)=>({st,idx})).filter(x=>(!currentFlowFilter||x.st[4]===currentFlowFilter)&&(!q||`${x.st[0]} ${x.st[1]} ${x.st[2]} ${x.st[3]} ${x.st[4]}`.toLowerCase().includes(q)));
+ const steps=document.getElementById('flowSteps');
+ if(steps){steps.innerHTML=rows.length?rows.map(x=>{const key=`${currentFlowKey}-${x.idx}`;return `<div class="flow-step ${x.st[4]==='Control'?'control-point':''} ${selectedFlowStepKey===key?'active':''}" onclick="openFlowAction('${flow.doc}',${x.idx})"><div class="step-no">${x.idx+1}</div><div><div class="step-title">${esc(x.st[0])}</div><div class="muted">${esc(x.st[1])}</div><div class="flow-step-meta"><span class="doc-chip">${esc(flow.doc)}</span><span class="doc-chip">Owner: ${esc(x.st[2])}</span><span class="doc-chip">Evidence: ${esc(x.st[3])}</span>${flowTypeBadge(x.st[4])}</div></div><div class="step-action"><button class="btn small" onclick="event.stopPropagation();openFlowAction('${flow.doc}',${x.idx})">ดู</button></div></div>`}).join(''):`<div class="empty">ไม่พบขั้นตอนที่ตรงกับตัวกรอง</div>`}
+ const selectedParts=String(selectedFlowStepKey||'').split('-');
+ let selectedIdx=Number(selectedParts[1]||0);
+ if(selectedParts[0]!==currentFlowKey || !flow.steps[selectedIdx]) selectedIdx=0;
+ renderFlowDetail(flow, selectedIdx);
+ const cps=Object.values(mktFlowData).flatMap(f=>f.steps.map((st,idx)=>({f,st,idx})).filter(x=>x.st[4]==='Control'));
+ const cpBox=document.getElementById('mktControlPoints');
+ if(cpBox){cpBox.innerHTML=`<div class="compact-list">${cps.map(x=>`<div class="compact-item" onclick="currentFlowKey='${Object.keys(mktFlowData).find(k=>mktFlowData[k]===x.f)}';selectedFlowStepKey=currentFlowKey+'-${x.idx}';renderMktFlow();document.getElementById('flowSteps')?.scrollIntoView({behavior:'smooth',block:'start'})"><b>${esc(x.f.doc)} • ${x.idx+1}. ${esc(x.st[0])}</b><span class="muted">Owner: ${esc(x.st[2])} • Evidence: ${esc(x.st[3])}</span></div>`).join('')}</div>`}
+ const evid=[...new Set(Object.values(mktFlowData).flatMap(f=>f.steps.map(st=>st[3])))];
+ const evBox=document.getElementById('mktEvidenceList');
+ if(evBox){evBox.innerHTML=`<div class="evidence-chip-row">${evid.map(e=>{let docs=Object.values(mktFlowData).filter(f=>f.steps.some(st=>st[3]===e)).map(f=>f.doc).join(', ');return `<span class="evidence-chip" title="${esc(docs)}">${esc(e)}</span>`}).join('')}</div>`}
+ renderOrgChart();
+}
+function renderFlowDetail(flow, idx){
+ const panel=document.getElementById('flowDetailPanel'); if(!panel)return;
+ const step=flow?.steps?.[idx]; if(!step){panel.innerHTML='<div class="empty">เลือกขั้นตอนเพื่อดูรายละเอียด</div>';return}
+ selectedFlowStepKey=`${currentFlowKey}-${idx}`;
+ panel.innerHTML=`<div class="section-title" style="margin-bottom:6px"><div><span class="doc-chip">${esc(flow.doc)}</span> ${flowTypeBadge(step[4])}<h3 style="margin:10px 0 0">ขั้นตอน ${idx+1}: ${esc(step[0])}</h3></div><button class="btn small" onclick="showMarketingProjects()">ไปโปรเจค MKT</button></div><p class="muted" style="line-height:1.65;margin:8px 0 0">${esc(step[1])}</p><div class="flow-detail-grid"><div class="flow-detail-box"><b>Owner</b><span class="muted">${esc(step[2])}</span></div><div class="flow-detail-box"><b>Evidence</b><span class="muted">${esc(step[3])}</span></div></div><div class="notice"><b>หมายเหตุ:</b> Flow SOP นี้ใช้ดูขั้นตอนและจุดควบคุมเท่านั้น ไม่ถูกนับเป็น Action Plan หลักใน Project Tracker</div>`;
+}
+function openFlowAction(doc, idx){
+ const flowKey=Object.keys(mktFlowData).find(k=>mktFlowData[k].doc===doc);
+ if(!flowKey)return;
+ currentFlowKey=flowKey;
+ selectedFlowStepKey=`${flowKey}-${idx}`;
+ renderMktFlow();
+ setTimeout(()=>document.getElementById('flowDetailPanel')?.scrollIntoView({behavior:'smooth',block:'nearest'}),30);
+}
+function getOrgLayout(){try{return JSON.parse(localStorage.getItem('uprightMktOrgLayout')||'null')||mktOrgDefault}catch(e){return mktOrgDefault}}
+function saveOrgLayout(nodes){localStorage.setItem('uprightMktOrgLayout',JSON.stringify(nodes))}
+function resetOrgLayout(){localStorage.removeItem('uprightMktOrgLayout');renderOrgChart()}
+function normalizeOrgNodes(nodes, box){
+ const ids=mktOrgDefault.map(n=>n.id).sort().join('|');
+ const nodeIds=(nodes||[]).map(n=>n.id).sort().join('|');
+ let cleaned=(nodeIds===ids)?nodes.map(n=>({...mktOrgDefault.find(d=>d.id===n.id),...n})):mktOrgDefault.map(n=>({...n}));
+ const w=box?.clientWidth||680;
+ const maxX=Math.max(8,w-190);
+ const tooWide=cleaned.some(n=>Number(n.x)>maxX+40 || Number(n.x)<0 || Number(n.y)<0);
+ if(tooWide){
+   cleaned=mktOrgDefault.map(n=>({...n,x:Math.min(n.x,maxX),y:n.y}));
+   try{saveOrgLayout(cleaned)}catch(e){}
+ }
+ return cleaned;
+}
+function getOrgLayout(){try{return JSON.parse(localStorage.getItem('uprightMktOrgLayout')||'null')||mktOrgDefault}catch(e){return mktOrgDefault}}
+function saveOrgLayout(nodes){try{localStorage.setItem('uprightMktOrgLayout',JSON.stringify(nodes))}catch(e){}}
+function resetOrgLayout(){try{localStorage.removeItem('uprightMktOrgLayout')}catch(e){};renderOrgChart()}
+function renderOrgChart(){
+ const box=document.getElementById('orgChart'); if(!box)return; let nodes=normalizeOrgNodes(getOrgLayout(),box); box.innerHTML='';
+ function center(n){return {x:Number(n.x)+90,y:Number(n.y)+44}}
+ mktOrgLinks.forEach(([a,b])=>{const n1=nodes.find(n=>n.id===a), n2=nodes.find(n=>n.id===b); if(!n1||!n2)return; const c1=center(n1),c2=center(n2); const dx=c2.x-c1.x,dy=c2.y-c1.y,len=Math.sqrt(dx*dx+dy*dy),ang=Math.atan2(dy,dx)*180/Math.PI; const line=document.createElement('div'); line.className='org-line'; line.style.left=c1.x+'px'; line.style.top=c1.y+'px'; line.style.width=len+'px'; line.style.transform=`rotate(${ang}deg)`; box.appendChild(line)});
+ nodes.forEach(n=>{const el=document.createElement('div'); el.className='org-node'; el.dataset.id=n.id; el.style.left=n.x+'px'; el.style.top=n.y+'px'; el.innerHTML=`<b>${esc(n.title)}</b><small>${esc(n.role)}</small><div class="tag">${n.type==='approve'?'<span class="pill s-Critical">Approve</span>':n.type==='execute'?'<span class="pill s-OnTrack">Execute</span>':'<span class="pill s-Planning">Support</span>'}</div>`; box.appendChild(el); makeDraggableOrg(el,nodes,box)});
+}
+function makeDraggableOrg(el,nodes,box){
+ let startX,startY,origX,origY,drag=false;
+ const begin=e=>{drag=true;const p=e.touches?e.touches[0]:e;startX=p.clientX;startY=p.clientY;origX=parseInt(el.style.left)||0;origY=parseInt(el.style.top)||0;el.style.zIndex=9;e.preventDefault()};
+ const move=e=>{if(!drag)return;const p=e.touches?e.touches[0]:e; const rect=box.getBoundingClientRect(); let x=origX+p.clientX-startX,y=origY+p.clientY-startY; x=Math.max(4,Math.min(rect.width-184,x)); y=Math.max(4,Math.min(rect.height-96,y)); el.style.left=x+'px'; el.style.top=y+'px'};
+ const end=()=>{if(!drag)return;drag=false;el.style.zIndex=''; const n=nodes.find(x=>x.id===el.dataset.id); if(n){n.x=parseInt(el.style.left)||0;n.y=parseInt(el.style.top)||0;saveOrgLayout(nodes);renderOrgChart()}};
+ el.addEventListener('mousedown',begin); el.addEventListener('touchstart',begin,{passive:false}); window.addEventListener('mousemove',move); window.addEventListener('touchmove',move,{passive:false}); window.addEventListener('mouseup',end); window.addEventListener('touchend',end);
+}
+
+
+
+/* ===== V21 Org Chart / SOP UX Upgrade ===== */
+const mktRoleSopMap = {
+  exec:{title:'ฝ่ายบริหาร',type:'approve',role:'Approve / Policy / Budget',keywords:['ฝ่ายบริหาร','ผู้มีอำนาจสูงสุด'],sops:['SOP-MKT-001','SOP-MKT-002','SOP-MKT-003','SOP-MKT-004'],responsibilities:['กำหนดแผนธุรกิจและนโยบายการตลาด','พิจารณาอนุมัติแผน/งบประมาณ/รูปแบบการดำเนินงาน','อนุมัติรายงานสรุปหลังดำเนินงานและข้อเสนอเพื่อปรับนโยบาย'],evidence:['เอกสารอนุมัติแผนธุรกิจ/แผนการตลาด','อนุมัติงบประมาณหรือรูปแบบงาน','รายงานสรุปหลังงานที่ได้รับการรับรอง']},
+  mktmgr:{title:'ผู้จัดการฝ่ายการตลาด',type:'approve',role:'Review Plan / Control / Report',keywords:['ผู้จัดการฝ่ายการตลาด'],sops:['SOP-MKT-001','SOP-MKT-002','SOP-MKT-003'],responsibilities:['นำแผนธุรกิจเข้าประชุมร่วมทีม','ตรวจสอบแผนการตลาดและงบประมาณ','ควบคุมให้ดำเนินงานตามแผนและจัดทำรายงานเทียบแผน'],evidence:['รายงานประชุมทีมการตลาด','แผนการตลาดที่ตรวจสอบแล้ว','รายงานผลเทียบแผน']},
+  mktco:{title:'Marketing Co / มิว',type:'execute',role:'Coordinate / PR / Report / Evidence',keywords:['Marketing Co','MK Co','MKT Co','มิว'],sops:['SOP-MKT-002','SOP-MKT-003','SOP-MKT-004'],responsibilities:['ประสานงานเอกสาร PR/MR/Sponsor และผู้เกี่ยวข้อง','รับและตรวจความครบถ้วนของรายงานหลังงาน','รวบรวม Evidence และทำรายงานสำหรับผู้บริหาร'],evidence:['PR/MR/Sponsor Tracker','Post-event Report','Evidence Link / รูปภาพ / รายชื่อ / ใบเสร็จ']},
+  sales:{title:'ฝ่ายขาย',type:'execute',role:'Lead / Customer / หน้างาน / Follow-up',keywords:['ฝ่ายขาย','Sales'],sops:['SOP-MKT-001','SOP-MKT-002','SOP-MKT-003','SOP-MKT-004'],responsibilities:['ร่วมวางแผนกิจกรรมและกลุ่มลูกค้าเป้าหมาย','ดูแลลูกค้า หน้างาน และเก็บ Lead','ติดตาม Lead ต่อสู่ Demo / Quotation / Opportunity'],evidence:['รายชื่อลูกค้า/ผู้เข้าร่วม','Lead List','Follow-up Status']},
+  product:{title:'ฝ่าย Product',type:'execute',role:'Product Data / Consign / Outsource',keywords:['ฝ่าย Product','Product'],sops:['SOP-MKT-001','SOP-MKT-002','SOP-MKT-003','SOP-MKT-004'],responsibilities:['จัดเตรียมข้อมูลสินค้าและ Target Consumer','ประสาน Outsource เรื่องรูปแบบงานและค่าใช้จ่าย','จัดทำ Consign List และตรวจรูปแบบงานก่อนปล่อยใช้'],evidence:['Product Data / Target Consumer','Consign List','แบบงาน/Content ที่อนุมัติ']},
+  warehouse:{title:'คลังสินค้า',type:'support',role:'PR รถส่งของ / จัดของ / ส่งของ',keywords:['คลังสินค้า'],sops:['SOP-MKT-002','SOP-MKT-003'],responsibilities:['เปิด PR จัดจ้างรถส่งของ','จัดของและส่งไปยังพื้นที่หน้างาน','สนับสนุน Gimmick / Stock สำหรับกิจกรรม'],evidence:['PR รถส่งของ','รายการจัดส่ง / รูปถ่ายส่งของ','Stock / Gimmick Usage']},
+  purchase:{title:'จัดซื้อ',type:'support',role:'PO / Vendor / Outsource',keywords:['จัดซื้อ'],sops:['SOP-MKT-002','SOP-MKT-003','SOP-MKT-004'],responsibilities:['เปิด PO สำหรับรถส่งของ วิทยากร หรือ Outsource','ประสาน Vendor / Outsource ตามกระบวนการจัดซื้อ','ส่งต่อเอกสารให้บัญชี'],evidence:['PO','Vendor Quotation','เอกสารจัดซื้อที่เกี่ยวข้อง']},
+  account:{title:'บัญชี',type:'support',role:'Payment / Slip / Tax Support',keywords:['บัญชี'],sops:['SOP-MKT-002','SOP-MKT-003'],responsibilities:['ดำเนินการชำระเงินตามเอกสารที่ได้รับ','ติดตาม Slip / ใบเสร็จ / เอกสารภาษี','สนับสนุนข้อมูลเพื่อปิดงบกิจกรรม'],evidence:['Payment Slip','ใบเสร็จ/ใบกำกับภาษี','เอกสารปิดงบ']},
+  it:{title:'IT',type:'support',role:'Online / System / Data',keywords:['IT'],sops:['SOP-MKT-004'],responsibilities:['สนับสนุนระบบ Online / Data / Tracking','ร่วมตรวจรูปแบบงาน Online ที่เกี่ยวกับระบบ','ช่วยเชื่อมข้อมูล Online Lead'],evidence:['Tracking Link / Form','รายงานระบบ','Data Export']},
+  outsource:{title:'Outsource',type:'support',role:'Booth / Content / Ads / Report',keywords:['Outsource'],sops:['SOP-MKT-002','SOP-MKT-003','SOP-MKT-004'],responsibilities:['จัดทำ Booth / Content / Campaign ตามรูปแบบที่กำหนด','ดำเนินการยิง Ads หรือสนับสนุนงานภายนอก','ส่งรายงานผลและค่าใช้จ่ายหลังดำเนินงาน'],evidence:['แบบงาน/Content','Ads Report','รายงานผลลัพธ์และค่าใช้จ่าย']}
+};
+let selectedOrgRole='mktco';
+const orgFullDefault=[
+ {id:'exec',x:380,y:48},{id:'mktmgr',x:380,y:168},{id:'mktco',x:380,y:292},{id:'sales',x:70,y:420},{id:'product',x:380,y:420},{id:'warehouse',x:70,y:560},{id:'purchase',x:380,y:560},{id:'account',x:680,y:560},{id:'it',x:70,y:680},{id:'outsource',x:680,y:680}
+];
+function roleTypeBadge(type){return type==='approve'?'<span class="pill s-Critical">Approve</span>':type==='execute'?'<span class="pill s-OnTrack">Execute</span>':'<span class="pill s-Planning">Support</span>'}
+function openOrgChartView(role){selectedOrgRole=role||selectedOrgRole||'mktco';showView('orgChartView');renderOrgChartPage()}
+function getOrgFullLayout(){try{return JSON.parse(localStorage.getItem('uprightMktOrgFullLayout')||'null')||orgFullDefault}catch(e){return orgFullDefault}}
+function saveOrgFullLayout(nodes){try{localStorage.setItem('uprightMktOrgFullLayout',JSON.stringify(nodes))}catch(e){}}
+function resetOrgFullLayout(){try{localStorage.removeItem('uprightMktOrgFullLayout')}catch(e){};renderOrgChartPage()}
+function normalizeFullNodes(nodes,box){const ids=orgFullDefault.map(n=>n.id).sort().join('|');const nodeIds=(nodes||[]).map(n=>n.id).sort().join('|');let cleaned=(nodeIds===ids)?nodes.map(n=>({...orgFullDefault.find(d=>d.id===n.id),...n})):orgFullDefault.map(n=>({...n}));const w=box?.clientWidth||920,h=box?.clientHeight||720;cleaned=cleaned.map(n=>({...n,x:Math.max(8,Math.min(w-190,Number(n.x)||0)),y:Math.max(36,Math.min(h-104,Number(n.y)||0))}));return cleaned}
+function renderMktRoleQuickAccess(){
+ const grid=document.getElementById('mktRoleQuickAccess'); const detail=document.getElementById('mktRoleQuickDetail'); if(!grid||!detail)return;
+ const ids=['exec','mktmgr','mktco','sales','product','warehouse','purchase','account','it','outsource'];
+ grid.innerHTML=ids.map(id=>{const r=mktRoleSopMap[id];return `<div class="role-quick-card ${selectedOrgRole===id?'active':''}" onclick="selectedOrgRole='${id}';renderMktRoleQuickAccess()"><b>${esc(r.title)}</b><small>${esc(r.role)}</small><div style="margin-top:8px">${roleTypeBadge(r.type)} <span class="sop-count">${r.sops.length} SOP</span></div></div>`}).join('');
+ const r=mktRoleSopMap[selectedOrgRole]||mktRoleSopMap.mktco;
+ detail.innerHTML=`<h4>${esc(r.title)}</h4><div class="muted">${esc(r.role)}</div><div class="sop-chip-list" style="margin-top:10px">${r.sops.map(s=>`<span class="sop-chip" onclick="filterFlowBySop('${s}')">${s}</span>`).join('')}</div><div class="role-mini-actions"><button class="btn primary" onclick="openOrgChartView('${selectedOrgRole}')">เปิด Org Chart</button><button class="btn" onclick="filterFlowByRole('${selectedOrgRole}')">ดู Flow ของตำแหน่งนี้</button><button class="btn" onclick="showMarketingProjects()">ดู Project MKT</button></div>`;
+}
+function renderOrgChartPage(){
+ const tabs=document.getElementById('orgRoleTabs'); if(tabs){tabs.innerHTML=Object.keys(mktRoleSopMap).map(id=>`<button class="${selectedOrgRole===id?'active':''}" onclick="selectedOrgRole='${id}';renderOrgChartPage()">${esc(mktRoleSopMap[id].title)}</button>`).join('')}
+ renderOrgFullChart(); renderOrgRoleDetail(); renderOrgSopMatrix(); renderOrgRelatedFlow();
+}
+function renderOrgFullChart(){
+ const box=document.getElementById('orgFullChart'); if(!box)return; let nodes=normalizeFullNodes(getOrgFullLayout(),box); box.innerHTML='';
+ function c(n){return {x:Number(n.x)+90,y:Number(n.y)+48}}
+ mktOrgLinks.forEach(([a,b])=>{const n1=nodes.find(n=>n.id===a), n2=nodes.find(n=>n.id===b); if(!n1||!n2)return; const c1=c(n1),c2=c(n2),dx=c2.x-c1.x,dy=c2.y-c1.y,len=Math.sqrt(dx*dx+dy*dy),ang=Math.atan2(dy,dx)*180/Math.PI; const line=document.createElement('div'); line.className='org-line'; line.style.left=c1.x+'px'; line.style.top=c1.y+'px'; line.style.width=len+'px'; line.style.transform=`rotate(${ang}deg)`; box.appendChild(line)});
+ nodes.forEach(n=>{const r=mktRoleSopMap[n.id]; if(!r)return; const el=document.createElement('div'); el.className='org-node '+(selectedOrgRole===n.id?'selected':''); el.dataset.id=n.id; el.style.left=n.x+'px'; el.style.top=n.y+'px'; el.innerHTML=`<b>${esc(r.title)}</b><small>${esc(r.role)}</small><div class="tag">${roleTypeBadge(r.type)}</div><span class="sop-count">${r.sops.length} SOP</span>`; el.addEventListener('click',e=>{selectedOrgRole=n.id;renderOrgChartPage()}); box.appendChild(el); makeDraggableOrgFull(el,nodes,box)});
+}
+function makeDraggableOrgFull(el,nodes,box){let startX,startY,origX,origY,drag=false,moved=false;const begin=e=>{drag=true;moved=false;const p=e.touches?e.touches[0]:e;startX=p.clientX;startY=p.clientY;origX=parseInt(el.style.left)||0;origY=parseInt(el.style.top)||0;el.style.zIndex=9;e.preventDefault()};const move=e=>{if(!drag)return;const p=e.touches?e.touches[0]:e;let dx=p.clientX-startX,dy=p.clientY-startY;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;let x=origX+dx,y=origY+dy;x=Math.max(8,Math.min(box.clientWidth-190,x));y=Math.max(36,Math.min(box.clientHeight-104,y));el.style.left=x+'px';el.style.top=y+'px'};const end=()=>{if(!drag)return;drag=false;el.style.zIndex='';const n=nodes.find(x=>x.id===el.dataset.id);if(n){n.x=parseInt(el.style.left)||0;n.y=parseInt(el.style.top)||0;saveOrgFullLayout(nodes);renderOrgChartPage()}};el.addEventListener('mousedown',begin);el.addEventListener('touchstart',begin,{passive:false});window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:false});window.addEventListener('mouseup',end);window.addEventListener('touchend',end)}
+function renderOrgRoleDetail(){
+ const box=document.getElementById('orgRoleDetail'); if(!box)return; const r=mktRoleSopMap[selectedOrgRole]||mktRoleSopMap.mktco;
+ box.innerHTML=`<div class="role-head"><div><div class="muted">ตำแหน่ง / Role</div><h3>${esc(r.title)}</h3><p class="muted" style="margin:6px 0 0">${esc(r.role)}</p></div>${roleTypeBadge(r.type)}</div><div class="role-section"><b>SOP ที่เกี่ยวข้อง</b><div class="sop-chip-list">${r.sops.map(s=>`<span class="sop-chip" onclick="filterFlowBySop('${s}')">${s}</span>`).join('')}</div></div><div class="role-section"><b>หน้าที่รับผิดชอบหลัก</b><ul class="role-list">${r.responsibilities.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="role-section"><b>Evidence / หลักฐานที่ควรมี</b><ul class="role-list">${r.evidence.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="role-mini-actions"><button class="btn primary" onclick="filterFlowByRole('${selectedOrgRole}')">ดู Flow ตามตำแหน่ง</button><button class="btn" onclick="showMarketingProjects()">ดู Project MKT</button><button class="btn" onclick="showView('actionsView');document.getElementById('actionCore').value='Marketing Coordination';document.getElementById('actionSearch').value='${esc(r.title).replace(/'/g,'')}';renderActionsView()">ค้นหา Action</button></div>`;
+}
+function renderOrgSopMatrix(){const box=document.getElementById('orgSopMatrix'); if(!box)return; box.innerHTML=`<div class="matrix-grid">${Object.keys(mktRoleSopMap).map(id=>{const r=mktRoleSopMap[id];return `<div class="matrix-card" onclick="selectedOrgRole='${id}';renderOrgChartPage();document.getElementById('orgRoleDetail')?.scrollIntoView({behavior:'smooth',block:'start'})"><b>${esc(r.title)}</b><div class="muted" style="margin:5px 0 8px">${esc(r.role)}</div><div class="sop-chip-list">${r.sops.map(s=>`<span class="doc-chip">${s}</span>`).join('')}</div></div>`}).join('')}</div>`}
+function renderOrgRelatedFlow(){const box=document.getElementById('orgRelatedFlow'); if(!box)return; const r=mktRoleSopMap[selectedOrgRole]||mktRoleSopMap.mktco; const items=Object.keys(mktFlowData).map(k=>mktFlowData[k]).filter(f=>r.sops.includes(f.doc)); box.innerHTML=`<div class="compact-list">${items.map(f=>`<div class="compact-item"><b>${esc(f.doc)} • ${esc(f.label.replace(f.doc,'').trim())}</b><span class="muted">${f.steps.length} ขั้นตอน • Control ${f.steps.filter(x=>x[4]==='Control').length}</span><div style="margin-top:8px"><button class="btn small" onclick="filterFlowBySop('${f.doc}')">เปิด Flow นี้</button></div></div>`).join('')}</div>`}
+function filterFlowBySop(sop){const key=Object.keys(mktFlowData).find(k=>mktFlowData[k].doc===sop); if(key){currentFlowKey=key;currentFlowFilter='';selectedFlowStepKey=key+'-0';showView('mktFlow');setTimeout(()=>{renderMktFlow();document.getElementById('flowSteps')?.scrollIntoView({behavior:'smooth',block:'start'})},30)}}
+function filterFlowByRole(roleId){const r=mktRoleSopMap[roleId]||mktRoleSopMap.mktco;showView('mktFlow');setTimeout(()=>{const el=document.getElementById('flowSearch');if(el){el.value=r.keywords[0]||r.title}currentFlowFilter='';renderMktFlow();document.getElementById('flowSteps')?.scrollIntoView({behavior:'smooth',block:'start'})},30)}
+const __oldRenderMktFlow = renderMktFlow;
+renderMktFlow = function(){__oldRenderMktFlow();renderMktRoleQuickAccess();};
+const __oldShowView = showView;
+showView = function(id){__oldShowView(id);const title=document.getElementById('pageTitle');if(id==='orgChartView'){if(title)title.textContent='Org Chart / SOP';renderOrgChartPage()}if(id==='mktFlow'){if(title)title.textContent='MKT Flow / SOP';renderMktRoleQuickAccess()}};
+
+
+/* ===== V26 Drawer / Action Flow Hotfix =====
+   แก้ปัญหา Drawer ปิดไม่ได้ และเติมฟังก์ชัน Action/Drawer ที่หายไปจากเวอร์ชันก่อนหน้า
+*/
+function val(id){return document.getElementById(id)?.value || ''}
+function toISODate(d){
+  if(!d)return '';
+  d=String(d).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d))return d;
+  const m=d.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(m){let y=Number(m[3]); if(y>2400)y-=543; return `${String(y).padStart(4,'0')}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;}
+  return '';
+}
+function closeDrawer(){
+  const overlay=document.getElementById('overlay');
+  const drawer=document.getElementById('drawer');
+  if(overlay) overlay.classList.remove('show');
+  if(drawer) drawer.classList.remove('open');
+  currentDrawerTopic='';
+}
+function closeAllModals(){
+  document.querySelectorAll('.modal-backdrop.show').forEach(m=>m.classList.remove('show'));
+}
+function showTab(t){
+  document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('active'));
+  const pane=document.getElementById('tab-'+t); if(pane)pane.classList.add('active');
+  document.querySelectorAll('.dt').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+}
+function renderDrawerTabs(p){
+  if(!p)return;
+  const actions=p.actions||[];
+  const groups=[...new Set(actions.map(a=>a.topic||'ไม่ระบุหมวด'))];
+  const big=document.getElementById('tab-big');
+  if(big){
+    big.innerHTML=`<div class="section-title"><h3>ภาพใหญ่ / โปรเจคย่อย</h3><button class="btn success" onclick="addActionToProject('${p.id}')">+ เพิ่ม Action</button></div>`+
+      (groups.length?`<div class="subcards">${groups.map(g=>{const items=actions.filter(a=>(a.topic||'ไม่ระบุหมวด')===g); const first=items[0]||{}; return `<div class="subcard" ondragover="allowDragDrop(event)" ondrop="dropActionToProject(event,'${p.id}','${String(g).replace(/'/g,"\\'")}')" onclick="filterDrawerTopic('${String(g).replace(/'/g,"\\'")}')"><span class="pill s-OnTrack">${items.length} Actions</span> <span class="pill s-Critical">Critical ${items.filter(a=>a.status==='Critical').length}</span> <span class="pill s-Done">Done ${items.filter(a=>['Done','Closed'].includes(a.status)).length}</span><h3>${esc(g)}</h3><p class="muted">${esc(first.detail||first.action||'คลิกเพื่อดู Action Plan ของหัวข้อนี้')}</p></div>`}).join('')}</div>`:'<div class="empty">ยังไม่มี Action ใน Project นี้ กด + เพิ่ม Action เพื่อเริ่มต้น</div>')+
+      `<div class="notice"><b>วิธีใช้:</b> คลิกกล่องหัวข้อเพื่อดู Action Plan เฉพาะหัวข้อ หรือกดปุ่ม + เพิ่ม Action เพื่อเพิ่มงานใหม่</div>`;
+  }
+  renderDrawerActions(p,currentDrawerTopic||'');
+  renderTimeline(p);
+  const closePane=document.getElementById('tab-close');
+  if(closePane){
+    closePane.innerHTML=`<h3>Evidence / เงื่อนไขปิดงาน</h3><div class="notice">งาน Done/Closed ต้องมี Evidence หรือ Link ก่อนปิดงาน เพื่อป้องกันงานปิดไม่สมบูรณ์</div><table><thead><tr><th>Action</th><th>Status</th><th>Evidence</th><th>ผลตรวจ</th></tr></thead><tbody>${actions.map((a,i)=>`<tr><td><span class="actionlink" onclick="openAction('${p.id}',${i})">${esc(a.action||a.topic||'-')}</span></td><td>${badge(a.status)}</td><td>${esc(a.evidence||'-')}</td><td>${['Done','Closed'].includes(a.status)&&!a.evidence?'<span class="pill s-Critical">ยังขาด Evidence</span>':'<span class="pill s-Done">OK</span>'}</td></tr>`).join('')||'<tr><td colspan="4"><div class="empty">ยังไม่มีข้อมูล Evidence</div></td></tr>'}</tbody></table>`;
+  }
+}
+function renderDrawerActions(p,topic=''){
+  const pane=document.getElementById('tab-actions'); if(!pane||!p)return;
+  currentDrawerTopic=topic||currentDrawerTopic||'';
+  const rows=(p.actions||[]).map((a,i)=>({a,i})).filter(x=>!topic||(x.a.topic||'ไม่ระบุหมวด')===topic);
+  pane.innerHTML=`<div class="section-title"><h3>Action Plan ${topic?'• '+esc(topic):''}</h3><div class="mini-actions"><button class="btn success" onclick="addActionToProject('${p.id}','${String(topic||'').replace(/'/g,"\\'")}')">+ เพิ่ม Action</button><button class="btn" onclick="renderDrawerActions(projects.find(x=>x.id==='${p.id}'),'')">ดูทั้งหมด</button></div></div>`+
+    `<table><thead><tr><th>Topic</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th><th>Progress</th><th>Last Update</th><th>Next Action</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr draggable="true" ondragstart="dragActionStart(event,'${p.id}',${x.i})" ondragend="clearDragState()"><td>${esc(x.a.topic||'-')}</td><td><span class="actionlink" onclick="openAction('${p.id}',${x.i})">${esc(x.a.action||'(ยังไม่ระบุ)')}</span></td><td>${esc(x.a.owner||'-')}</td><td>${dueLink(x.a.due,p.id,x.i)}</td><td>${badge(x.a.status)}</td><td>${progressBar(x.a.progress)}</td><td>${esc(x.a.lastUpdate||'-')}</td><td>${esc(x.a.nextAction||'-')}</td><td><div class="mini-actions"><button class="btn small success" onclick="quickUpdate('${p.id}',${x.i})">+ Update</button><button class="btn small ghost-danger" onclick="deleteActionDirect('${p.id}',${x.i})">ลบ</button></div></td></tr>`).join('')||'<tr><td colspan="9"><div class="empty">ไม่มี Action ในหัวข้อนี้</div></td></tr>'}</tbody></table>`;
+}
+function filterDrawerTopic(topic){
+  currentDrawerTopic=topic||'';
+  const p=projects.find(x=>x.id===currentProjectId); if(!p)return;
+  renderDrawerActions(p,currentDrawerTopic);
+  showTab('actions');
+}
+function renderTimeline(p){
+  const pane=document.getElementById('tab-timeline'); if(!pane||!p)return;
+  const items=(p.actions||[]).flatMap((a,i)=>(a.updates||[]).map(u=>({a,i,u})));
+  pane.innerHTML=`<h3>Follow-up Timeline</h3>`+(items.length?`<div class="timeline">${items.map(x=>`<div class="tl"><b>${esc(x.u.date||'-')} • ${esc(x.a.topic||'-')} • ${esc(x.u.progress??x.a.progress)}%</b><p>${esc(x.u.note||'-')}</p><span class="muted">Next: ${esc(x.u.next||x.a.nextAction||'-')}</span></div>`).join('')}</div>`:'<div class="empty">ยังไม่มีประวัติ Update กด + Update ใน Action เพื่อเริ่มบันทึก</div>');
+}
+function openAction(pid,idx){
+  const p=projects.find(x=>x.id===pid); if(!p||!p.actions||!p.actions[idx]){alert('ไม่พบ Action ที่ต้องการเปิด');return;}
+  currentProjectId=pid; currentActionIndex=Number(idx);
+  const a=p.actions[currentActionIndex];
+  document.getElementById('actionModalTitle').textContent='Action Detail';
+  document.getElementById('aProject').value=p.name||'';
+  document.getElementById('aTopic').value=a.topic||'';
+  document.getElementById('aAction').value=a.action||'';
+  document.getElementById('aOwner').value=a.owner||'';
+  document.getElementById('aDue').value=toISODate(a.due);
+  document.getElementById('aStatus').value=a.status||'Planning';
+  document.getElementById('aProgress').value=Number(a.progress??getStatusProgress(a.status));
+  document.getElementById('aRiskLevel').value=a.riskLevel||'สูง';
+  document.getElementById('aDetail').value=a.detail||'';
+  document.getElementById('aRisk').value=a.risk||'';
+  document.getElementById('aLastUpdate').value=a.lastUpdate||'';
+  document.getElementById('aNextAction').value=a.nextAction||'';
+  document.getElementById('aEvidence').value=a.evidence||'';
+  document.getElementById('aUpdateNote').value='';
+  applyStatusProgressToForm();
+  document.getElementById('actionModal')?.classList.add('show');
+}
+function quickUpdate(pid,idx){openAction(pid,idx); setTimeout(()=>document.getElementById('aUpdateNote')?.focus(),60)}
+function closeActionModal(){document.getElementById('actionModal')?.classList.remove('show')}
+function saveAction(){
+  const p=projects.find(x=>x.id===currentProjectId); if(!p||!p.actions||!p.actions[currentActionIndex])return;
+  const a=p.actions[currentActionIndex];
+  const status=val('aStatus')||'Planning';
+  const evidence=val('aEvidence').trim();
+  if(['Done','Closed'].includes(status)&&!evidence){alert('งาน Done/Closed ต้องใส่ Evidence หรือ Link ก่อน เพื่อป้องกันการปิดงานไม่สมบูรณ์');return;}
+  Object.assign(a,{topic:val('aTopic')||'ไม่ระบุหมวด',action:val('aAction'),owner:val('aOwner'),due:val('aDue'),status,progress:Number(val('aProgress')||getStatusProgress(status)),riskLevel:val('aRiskLevel'),detail:val('aDetail'),risk:val('aRisk'),lastUpdate:val('aLastUpdate'),nextAction:val('aNextAction'),evidence});
+  const note=val('aUpdateNote').trim();
+  if(note){a.lastUpdate=note; a.updates=a.updates||[]; a.updates.unshift({date:new Date().toLocaleDateString('th-TH'),note,progress:a.progress,next:a.nextAction});}
+  recalcProject(p); saveData(); closeActionModal(); renderAll();
+  if(document.getElementById('drawer')?.classList.contains('open')){openProject(p.id); if(currentDrawerTopic){renderDrawerActions(p,currentDrawerTopic); showTab('actions');}}
+  showToast('บันทึก Action แล้ว');
+}
+function deleteAction(){
+  const p=projects.find(x=>x.id===currentProjectId); if(!p||!p.actions||!p.actions[currentActionIndex])return;
+  if(!confirm('ลบ Action นี้ใช่หรือไม่?'))return;
+  p.actions.splice(currentActionIndex,1); recalcProject(p); saveData(); closeActionModal(); renderAll();
+  if(document.getElementById('drawer')?.classList.contains('open'))openProject(p.id);
+  showToast('ลบ Action แล้ว');
+}
+function deleteActionDirect(pid,idx){currentProjectId=pid; currentActionIndex=Number(idx); deleteAction()}
+function addActionToProject(pid,topic=''){
+  const p=projects.find(x=>x.id===pid); if(!p)return;
+  const useTopic=topic||currentDrawerTopic||(p.actions&&p.actions[0]&&p.actions[0].topic)||p.name||'โครงการย่อยใหม่';
+  p.actions=p.actions||[];
+  p.actions.push({id:uid(),topic:useTopic,action:'Action ใหม่',detail:'',risk:'',owner:p.owner||'',due:'',status:'Planning',progress:getStatusProgress('Planning'),riskLevel:'กลาง',lastUpdate:'สร้าง Action ใหม่',nextAction:'กำหนดรายละเอียดงาน Owner และ Due Date',evidence:'',updates:[]});
+  recalcProject(p); saveData(); renderAll(); openProject(p.id); renderDrawerActions(p,useTopic); showTab('actions'); openAction(p.id,p.actions.length-1);
+}
+// ปิด Drawer/Modal ด้วย ESC และคลิกพื้นที่นอกหน้าต่าง เพื่อให้ไม่ค้าง
+(function bindCloseHotfix(){
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeActionModal();closeProjectForm();closeDrawer();}});
+  const overlay=document.getElementById('overlay'); if(overlay){overlay.onclick=function(e){e.preventDefault();closeDrawer();};}
+})();
+
+renderAll();
+</script></body></html>
